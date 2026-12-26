@@ -28,7 +28,11 @@
 | バス停から直線500m以内（全停留所） | 73.7% | %の小数第1位（元の値は小数第3位まで） | `summary.json: bus_coverage_straight_500m > any` | — |
 | 同（平日8便以上、両方向合計） | 73.6% | %の小数第1位（元の値は小数第3位まで） | `summary.json: bus_coverage_straight_500m > trips_8plus` | — |
 | 同（平日30便以上、両方向合計） | 44.7% | %の小数第1位（元の値は小数第3位まで） | `summary.json: bus_coverage_straight_500m > trips_30plus` | — |
-| 使った医療機関（市内） | 43施設 | 整数 | `summary.json: sensitivity_medical > published > facilities_in_city` | — |
+| 使った医療機関（市内） | 43施設 | 整数 | `summary.json: sensitivity_medical > published > facilities_in_city` | README.md |
+| 最寄りの候補に入れた医療機関（市内＋市外） | 121施設 | 整数 | `medical_area.json: facilities_used` | — |
+| 最寄りの候補に入れた市外の医療機関（市の境界から直線5km以内） | 78施設 | 整数 | `medical_area.json: facilities_outside` | README.md |
+| 徒歩のみで、最寄りが市外の施設になる65歳以上人口 | 1,177人 | 整数 | `medical_area.json: outside_nearest > walk_only > pop_65plus` | README.md |
+| 車で、最寄りが市外の施設になる65歳以上人口 | 1,443人 | 整数 | `medical_area.json: outside_nearest > car > pop_65plus` | README.md |
 | 徒歩に加えた紐づけ分の平均 | 0.97分 | 小数第2位 | `summary.json: snap > walk_added_min` | README.md |
 | 行きにくさが重なる65歳以上人口（市全体） | 3,979人 | 整数 | `facts.json: all_districts > pop_65plus` | README.md、cards.html |
 | 同じく割合 | 14.5% | %の小数第1位（元の値は小数第3位まで） | `facts.json: all_districts > share_of_city_65plus` | README.md、cards.html |

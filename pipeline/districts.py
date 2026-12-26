@@ -120,7 +120,7 @@ def method_facts(cfg):
     return {
         "mesh": "500m",
         "walk_speed": f"分速{v['elderly']}m",
-        "walk_speed_general": f"{v['general']}m",  # 地図アプリの徒歩の分を距離に直すとき
+        "walk_speed_general": f"{v['general']}m",  # いまの文章では使っていない（データ凍結のため残す）
         "trial": "1か所",
         "threshold": f"{cfg['threshold_min']}分",
         "bands": [f"{x}分" for x in (0, *a["time_bands_min"], *a["map_bands_min"])],

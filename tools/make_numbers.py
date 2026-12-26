@@ -35,6 +35,10 @@ def items(data):
         s("同（平日8便以上、両方向合計）", ["bus_coverage_straight_500m", "trips_8plus"], "%", PCT),
         s("同（平日30便以上、両方向合計）", ["bus_coverage_straight_500m", "trips_30plus"], "%", PCT),
         s("使った医療機関（市内）", ["sensitivity_medical", "published", "facilities_in_city"], "施設", INT),
+        ("最寄りの候補に入れた医療機関（市内＋市外）", "medical_area", ["facilities_used"], "施設", INT),
+        ("最寄りの候補に入れた市外の医療機関（市の境界から直線5km以内）", "medical_area", ["facilities_outside"], "施設", INT),
+        ("徒歩のみで、最寄りが市外の施設になる65歳以上人口", "medical_area", ["outside_nearest", "walk_only", "pop_65plus"], "人", INT),
+        ("車で、最寄りが市外の施設になる65歳以上人口", "medical_area", ["outside_nearest", "car", "pop_65plus"], "人", INT),
         s("徒歩に加えた紐づけ分の平均", ["snap", "walk_added_min"], "分", ("小数第2位", lambda v, u: f"{v:.2f}{u}")),
         ("行きにくさが重なる65歳以上人口（市全体）", "facts", ["all_districts", "pop_65plus"], "人", INT),
         ("同じく割合", "facts", ["all_districts", "share_of_city_65plus"], "%", PCT),
@@ -62,7 +66,7 @@ def items(data):
 
 
 def build():
-    data = {f: json.loads((PUBLIC / f"{f}.json").read_text(encoding="utf-8")) for f in ("summary", "facts", "spot_check", "sensitivity_walk")}
+    data = {f: json.loads((PUBLIC / f"{f}.json").read_text(encoding="utf-8")) for f in ("summary", "facts", "spot_check", "sensitivity_walk", "medical_area")}
     texts = {f: visible_text(f, (ROOT / f).read_text(encoding="utf-8")) for f in FILES}
     cards = yaml.safe_load((ROOT / "cards" / "cards.yaml").read_text(encoding="utf-8"))
     # 近くに停留所がない地区では、遠くの停留所まで歩く時間を資料に使わない（直線距離のkmを使う）

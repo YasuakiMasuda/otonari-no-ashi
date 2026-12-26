@@ -1,4 +1,4 @@
-"""文章の中の数字が、計算プログラムの出力（docs/data/ の facts, summary, spot_check, sensitivity_walk）にあるかを調べる： python -m tools.check_numbers
+"""文章の中の数字が、計算プログラムの出力（docs/data/ の DATA のファイル）にあるかを調べる： python -m tools.check_numbers
 
 1. README.md、docs/index.html、docs/cards.html、docs/app.js の日本語の文字列を、数字と単位の組で比べる。
 2. 照合の「合格」「外れ」の地点数は、意味まで比べる（別の項目と偶然同じ数でも通さない）。記録の文書（CLAIM_FILES）も対象。
@@ -19,7 +19,7 @@ CLAIM_FILES = [*FILES, "docs/data_sources.md", "docs/card_review.md"]
 CLAIMS = [(r"(\d+地点)(?:\([^)]*\))?[がは]?合格", "walk_ok_points"), (r"合格[がは:]?\s*(\d+地点)", "walk_ok_points"),
           (r"(\d+地点)(?:\([^)]*\))?[がは]?外れ", "walk_ng_points"), (r"外れ[たがは:]*\s*(\d+地点)", "walk_ng_points")]
 TRIAL_SHARE = ("trial_one_stop_pop_65plus", "pop_65plus")  # 停留所を1か所足したときに届く割合（整数%）= 前÷後
-DATA = ["facts", "summary", "spot_check", "sensitivity_walk"]
+DATA = ["facts", "summary", "spot_check", "sensitivity_walk", "medical_area"]
 UNITS = "ポイント|円|往復|メッシュ|ページ|施設|地点|地区|か所|時間|週間|km|人|分|便|%|歳|年|月|日|m|本|回|倍"
 TOKEN = re.compile(rf"(?<![A-Za-z0-9.,])(\d{{1,2}}:\d{{2}}|\d[\d,]*(?:\.\d+)?)\s*({UNITS})?(?:四方|前後)?")
 # 数量ではないもの：ライセンスの版、URL、置き換えの記号（$1など）

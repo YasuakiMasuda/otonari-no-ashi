@@ -1,7 +1,7 @@
 """人が地図アプリで照合する10地点の表： python -m tools.make_spot_check
 
 何度実行してもよい。人が記入した列（MANUAL）は残し、計算値と差を更新する。地点は変えない。
-徒歩は、距離の記入があれば距離で、なければ「地図アプリの徒歩の分 × 一般の歩行速度（80m/分）」の概算で比べる。
+徒歩は、地図アプリの距離（map_walk_dist_km）と比べる。地図アプリの徒歩の分（map_walk_min）は記録だけで、計算には使わない。
 合否は徒歩だけで見る：±30%以内、または500m未満の地点は±100m以内。車は信号・乗降を含まない下限値なので、差を記録するだけにする。
 """
 import json
@@ -17,8 +17,7 @@ from tools import make_numbers
 
 OUT = ROOT / "docs" / "spot_check.csv"
 MANUAL = ["map_car_min", "map_walk_min", "map_walk_dist_km", "reason_if_over_30pct"]
-EST_M, EST_PCT = "walk_est_m_概算（80m/分で換算）", "walk_diff_pct_概算（80m/分で換算）"
-RESULT = ["map_walk_dist_m", "car_diff_min", "car_diff_pct", EST_M, EST_PCT, "walk_diff_pct", "walk_judgement"]
+RESULT = ["map_walk_dist_m", "car_diff_min", "car_diff_pct", "walk_diff_pct", "walk_judgement"]
 
 
 def choose(m):
@@ -38,18 +37,16 @@ def choose(m):
     return pd.concat(picked)
 
 
-def add_result(df, speed=80):
+def add_result(df):
     """差 = 計算値 − 地図アプリの値。%は地図アプリの値に対する割合。"""
     num = lambda c: pd.to_numeric(df[c], errors="coerce").replace(0, np.nan)
-    car, est, calc = num("map_car_min"), num("map_walk_min") * speed, df["calc_walk_dist_m"]
+    car, calc = num("map_car_min"), df["calc_walk_dist_m"]
     df["map_walk_dist_m"] = dist = num("map_walk_dist_km") * 1000
     df["car_diff_min"] = (df["calc_car_min"] - car).round(1)
     df["car_diff_pct"] = ((df["calc_car_min"] / car - 1) * 100).round(0)
-    df[EST_M], df[EST_PCT] = est, ((calc / est - 1) * 100).round(1)
     df["walk_diff_pct"] = ((calc / dist - 1) * 100).round(1)
-    ref = dist.fillna(est)
-    ok = ((calc / ref - 1).abs() <= 0.3) | ((ref < 500) & ((calc - ref).abs() <= 100))
-    df["walk_judgement"] = (ok.map({True: "OK", False: "外れ"}) + dist.isna().map({True: "（概算）", False: ""})).where(ref.notna(), "")
+    ok = ((calc / dist - 1).abs() <= 0.3) | ((dist < 500) & ((calc - dist).abs() <= 100))
+    df["walk_judgement"] = ok.map({True: "OK", False: "外れ"}).where(dist.notna(), "")
     return df
 
 
@@ -62,11 +59,10 @@ def summarize(df):
                "car_map_shorter_most_min": float(-d.min()) if d.min() < 0 else 0.0, "car_map_minus_calc_median_min": round(float(d.median()), 1)}
     j = df["walk_judgement"].fillna("")
     ng = df[j.str.startswith("外れ")]
-    ratio = ng["calc_walk_dist_m"] / ng["map_walk_dist_m"].fillna(ng[EST_M])
+    ratio = ng["calc_walk_dist_m"] / ng["map_walk_dist_m"]
     return {"points": f"{len(df)}地点", **car, "walk_ok_points": f"{j.str.startswith('OK').sum()}地点", "walk_ng_points": f"{j.str.startswith('外れ').sum()}地点",
             "walk_ng_no": [int(x) for x in ng["no"]],
-            "walk_ng_calc_over_map": {str(k): f"{v:.0%}" for k, v in zip(ng["no"], ratio)},  # 計算した距離 ÷ 地図アプリの距離
-            "walk_uses_estimate": bool(j.str.contains("概算").any())}
+            "walk_ng_calc_over_map": {str(k): f"{v:.0%}" for k, v in zip(ng["no"], ratio)},}  # 計算した距離 ÷ 地図アプリの距離
 
 
 def main():
@@ -98,7 +94,7 @@ def main():
         ]
     for c in MANUAL:
         out[c] = old[c] if old is not None and c in old else np.nan
-    out = add_result(out, cfg["walk_speed_m_per_min"]["general"])
+    out = add_result(out)
     out = out[[c for c in out if c not in MANUAL + RESULT] + MANUAL[:3] + RESULT + MANUAL[3:]]
     out.to_csv(OUT, index=False, encoding="utf-8-sig")
     (PUBLIC / "spot_check.json").write_text(json.dumps(summarize(out), ensure_ascii=False, indent=2), encoding="utf-8")

@@ -227,7 +227,55 @@
       "rounding": "整数",
       "source": "docs/data/summary.json: sensitivity_medical > published > facilities_in_city",
       "use_in_deck": true,
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "最寄りの候補に入れた医療機関（市内＋市外）",
+      "value": 121,
+      "unit": "施設",
+      "display": "121施設",
+      "rounding": "整数",
+      "source": "docs/data/medical_area.json: facilities_used",
+      "use_in_deck": true,
       "same_text_found_in": []
+    },
+    {
+      "label": "最寄りの候補に入れた市外の医療機関（市の境界から直線5km以内）",
+      "value": 78,
+      "unit": "施設",
+      "display": "78施設",
+      "rounding": "整数",
+      "source": "docs/data/medical_area.json: facilities_outside",
+      "use_in_deck": true,
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "徒歩のみで、最寄りが市外の施設になる65歳以上人口",
+      "value": 1177,
+      "unit": "人",
+      "display": "1,177人",
+      "rounding": "整数",
+      "source": "docs/data/medical_area.json: outside_nearest > walk_only > pop_65plus",
+      "use_in_deck": true,
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "車で、最寄りが市外の施設になる65歳以上人口",
+      "value": 1443,
+      "unit": "人",
+      "display": "1,443人",
+      "rounding": "整数",
+      "source": "docs/data/medical_area.json: outside_nearest > car > pop_65plus",
+      "use_in_deck": true,
+      "same_text_found_in": [
+        "README.md"
+      ]
     },
     {
       "label": "徒歩に加えた紐づけ分の平均",

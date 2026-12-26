@@ -122,11 +122,26 @@ def test_spot_check_judgement():
 
     nan = float("nan")
     df = pd.DataFrame({"calc_car_min": [1.0] * 5, "map_car_min": [2, 2, 2, 2, nan], "calc_walk_dist_m": [1000, 1000, 300, 1000, 1000],
-                       "map_walk_min": [12.5, 25, 5, 25, nan], "map_walk_dist_km": [nan, nan, nan, 1.1, nan]})
+                       "map_walk_dist_km": [1.0, 2.0, 0.4, 1.1, nan]})
     r = add_result(df)
-    # 概算で合格／外れ、500m未満は±100m、距離の記入があれば距離を優先、未記入は空
-    assert list(r["walk_judgement"]) == ["OK（概算）", "外れ（概算）", "OK（概算）", "OK", ""]
+    # ±30%で合格／外れ、500m未満は±100m、未記入は空
+    assert list(r["walk_judgement"]) == ["OK", "外れ", "OK", "OK", ""]
     assert r["car_diff_min"].iloc[0] == -1
+
+
+def test_medical_area_matches_published_facilities():
+    s = json.loads((PUBLIC / "summary.json").read_text(encoding="utf-8"))
+    a = json.loads((PUBLIC / "medical_area.json").read_text(encoding="utf-8"))
+    p = s["sensitivity_medical"]["published"]
+    assert (a["facilities_used"], a["facilities_in_city"]) == (p["facilities"], p["facilities_in_city"])
+    assert a["facilities_outside"] == a["facilities_used"] - a["facilities_in_city"] > 0
+    for v in a["outside_nearest"].values():
+        assert 0 < v["pop_65plus"] < s["pop_65plus"] and 0 < v["nearest_outside_meshes"] < s["meshes"]
+
+
+def test_cards_give_only_straight_distance_to_far_stops():
+    page = (ROOT / "docs" / "cards.html").read_text(encoding="utf-8")
+    assert "道路を歩くと" not in page and page.count("いちばん近い停留所まで、直線で約") == 2
 
 
 def test_sensitivity_baseline_is_close_to_published_values():

@@ -1,0 +1,17 @@
+{
+  "note": "市外の施設は、市の境界から直線で buffer_km 以内にあるもの。outside_nearest は、最寄りの施設が市外になるメッシュ",
+  "buffer_km": 5,
+  "facilities_used": 121,
+  "facilities_in_city": 43,
+  "facilities_outside": 78,
+  "outside_nearest": {
+    "car": {
+      "nearest_outside_meshes": 26,
+      "pop_65plus": 1443
+    },
+    "walk_only": {
+      "nearest_outside_meshes": 27,
+      "pop_65plus": 1177
+    }
+  }
+}

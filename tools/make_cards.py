@@ -51,7 +51,7 @@ def card(d, c, facts, spot):
         stops = (f"<dt>最寄りのバス停まで 徒歩</dt><dd>平均{values['bus_stop_walk_mean_min']}分<small>いちばん近い場所で{values['bus_stop_walk_nearest_min']}分</small></dd>"
                  f"<dt>最寄りのバス停の便数</dt><dd>平日{values['trips_lowest']}〜{values['trips_highest']}便<small>両方向合計。場所によって最寄りのバス停が違う</small></dd>")
     else:
-        stops = (f"<dt>バスデータの停留所</dt><dd>この地区とその周りにはない<small>いちばん近い停留所まで、直線で約{values['bus_stop_straight_nearest_km']}km（道路を歩くと約{values['bus_stop_walk_nearest_about_min']}分が目安）</small></dd>")
+        stops = (f"<dt>バスデータの停留所</dt><dd>この地区とその周りにはない<small>いちばん近い停留所まで、直線で約{values['bus_stop_straight_nearest_km']}km</small></dd>")
     options = "".join(
         f"<li><strong>{t(o['do'])}</strong><p>制約：{cite(ext[o['limit']]) if o['limit'] else ''}{t(o['note'])}</p></li>" for o in c["options"])
     return f"""
