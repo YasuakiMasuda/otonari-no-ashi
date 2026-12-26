@@ -53,8 +53,12 @@ access:
   snap_step_m: 25              # 道の途中にも、この間隔以下で点を置いて紐づける
   service_road_kmh: 20         # 構内道路などの車の速度（仮定）。その他の道はosmnxの既定
   low_confidence_snap_m: 400   # 重心から道路までの直線距離がこれを超えるメッシュに印を付ける
+  map_bands_min: [10, 20, 30, 60] # 地図の色分けの区切り
   time_bands_min: [10, 20, 30] # 〜10／10〜20／20〜30／30分超
 
 bus_service:
   stop_radius_m: 500           # 停留所からの直線距離
   min_trips: [8, 30]           # 平日便数（両方向合計）の下限
+
+districts:
+  cards: 4                     # 提案カードを作る地区の数（65歳以上人口の多い順）

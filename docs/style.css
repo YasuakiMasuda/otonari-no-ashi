@@ -43,3 +43,18 @@ caption { text-align: left; color: var(--sub); padding-bottom: .4rem; }
 th, td { border-bottom: 1px solid var(--line); padding: .5rem .6rem; text-align: right; }
 th:first-child { text-align: left; }
 @media (max-width: 640px) { fieldset { grid-template-columns: 1fr 1fr; } #headline { font-size: 1.15rem; } }
+.cards img { display: block; width: 100%; max-width: 44rem; height: auto; }
+.cards article { border: 2px solid var(--line); border-radius: 8px; padding: .4rem 1.2rem 1rem; margin-top: 2rem; }
+.cards article h2 { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; }
+.cards small { font-size: .9rem; font-weight: 400; color: var(--sub); }
+.cards .mark { background: var(--ink); color: #fff; border-radius: 6px; padding: .1rem .7rem; }
+.cards .aim { font-size: 1.2rem; font-weight: 700; margin: .3rem 0; }
+.cards h3 { margin: 1.4rem 0 .3rem; font-size: 1.1rem; border-bottom: 2px solid var(--ink); }
+.cards dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; margin: .6rem 0; }
+.cards dt { color: var(--sub); }
+.cards dd { margin: 0; font-weight: 700; }
+.cards dd small { margin-left: .6rem; display: inline-block; }
+.cards cite { display: block; font-style: normal; font-size: .95rem; color: var(--sub); }
+.cards li p { margin: .2rem 0; }
+@media (max-width: 640px) { .cards dl { grid-template-columns: 1fr; gap: 0; } .cards dd { margin-bottom: .5rem; } }
+@media print { .cards article { break-before: page; border: 0; padding: 0; } body { font-size: 11pt; } }

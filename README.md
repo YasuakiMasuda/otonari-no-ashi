@@ -16,6 +16,9 @@
 
 全体の集計値は [docs/data/summary.json](docs/data/summary.json) にある。
 
+### 行きにくさが重なる地区
+徒歩のみで30分を超え、バス停まで直線500mを超えるメッシュには、65歳以上の3,979人（14.5%）が住む。接するメッシュを1つの地区にまとめ、人口の多い4地区を[提案カード](https://yasuakimasuda.github.io/otonari-no-ashi/cards.html)にした。地区の名前はOpenStreetMapの最寄りの地名で、目安である。集計値は [docs/data/facts.json](docs/data/facts.json) にある。
+
 ## 計算方法
 - 500mメッシュの重心から最寄りの病院・一般診療所まで、OpenStreetMapの道路・歩道をたどった最短経路を使う。
 - 徒歩のみ：高齢の歩行として分速60m（`config/config.yaml` で変更可）。歩行時間は目安。重心から道路まで、道路から施設までの直線距離も加える（平均0.97分）。
@@ -29,6 +32,8 @@
 conda env create -f environment.yml
 conda activate otonari-no-ashi
 python -m pipeline.run         # データ取得から集計まで（初回は数分）
+python -m tools.make_cards     # 提案カードのページと地図
+python -m tools.check_numbers  # 文章の数字が集計値にあるかを検査
 python -m pytest               # 受入テスト
 python -m tools.plot_stops     # 停留所の確認図
 python -m tools.make_spot_check  # 地図アプリと照合する10地点の表（記入後にもう一度実行すると差を計算する）
@@ -36,6 +41,7 @@ python -m http.server -d docs  # 画面を手元で確認
 ```
 生データは `data/raw/`、前処理の結果は `data/interim/` に保存する（どちらもコミットしない）。
 
+- [提案カードのレビュー記録](docs/card_review.md)
 - [地域選定の記録](docs/region_decision.md)
 - [データの出典・ライセンス・加工方法](docs/data_sources.md)
 
@@ -43,4 +49,5 @@ python -m http.server -d docs  # 画面を手元で確認
 - 医療機関は国土数値情報の2020年度版で、休止・閉院は未反映。
 - 人口は2025年推計（2020年国勢調査ベース）。
 - バスに乗った場合の所要時間は計算していない（今後の課題）。
+- 久留里線の代わりのバス（2027年3月25日開始予定）は、使ったバスデータに入っていない。
 - 使ったバスデータに停留所がない地区にも、予約制のデマンドタクシーなど別の交通手段がある。

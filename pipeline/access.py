@@ -9,6 +9,7 @@ import pandas as pd
 from scipy.spatial import cKDTree
 
 from .config import INTERIM, PROCESSED, PUBLIC
+from .districts import build_facts
 from .roads import Roads
 
 
@@ -118,7 +119,9 @@ def compute(cfg):
         "without_exclusion": case(med),
         "internal_medicine_only": case(used[is_internal_medicine(used["departments"])]),
     }
-    return out.to_crs(4326), summary
+    out = out.to_crs(4326)
+    facts, out["district"] = build_facts(cfg, out)
+    return out, summary, facts
 
 
 def summarize(cfg, out, stops, center):
@@ -160,7 +163,7 @@ def summarize(cfg, out, stops, center):
     }
 
 
-def save(cfg, out, summary):
+def save(cfg, out, summary, facts):
     medical = gpd.read_file(INTERIM / "medical.geojson")
     stops = gpd.read_file(INTERIM / "stop_groups.geojson")
     layers = {
@@ -172,7 +175,8 @@ def save(cfg, out, summary):
         folder.mkdir(parents=True, exist_ok=True)
         for name, g in layers.items():
             g.to_file(folder / f"{name}.geojson", driver="GeoJSON", COORDINATE_PRECISION=6)
-        (folder / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+        for name, data in (("summary", summary), ("facts", facts)):
+            (folder / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def main():
@@ -182,9 +186,9 @@ def main():
 
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = load_config()
-    out, summary = compute(cfg)
-    save(cfg, out, summary)
-    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    out, summary, facts = compute(cfg)
+    save(cfg, out, summary, facts)
+    print(json.dumps({"summary": summary, "districts": facts["districts"]}, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

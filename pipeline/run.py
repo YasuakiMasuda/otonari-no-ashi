@@ -8,6 +8,7 @@ from concurrent.futures import ProcessPoolExecutor
 from . import access
 from .area import load_area
 from .config import INTERIM, load_config
+from .districts import build_places
 from .fetch import fetch_all
 from .gtfs import load_gtfs
 from .medical import load_medical
@@ -35,6 +36,7 @@ def main():
         stops, groups, gtfs_info = load_gtfs(cfg, paths["gtfs"], city)
         medical = load_medical(cfg, paths["medical"], city, area)
         pop = load_population(cfg, paths["population"])
+        build_places(area, crs)
         nets = {k: f.result() for k, f in nets.items()}
 
     limit = cfg["region"]["feed_must_be_valid_until"]
