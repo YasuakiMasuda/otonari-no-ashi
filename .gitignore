@@ -2,5 +2,6 @@ data/raw/
 data/interim/
 data/processed/
 submission_drafts.md
+AGENTS.md
 __pycache__/
 .pytest_cache/
