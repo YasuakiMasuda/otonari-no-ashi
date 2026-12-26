@@ -13,6 +13,7 @@ import pandas as pd
 
 from pipeline.access import load_roads
 from pipeline.config import INTERIM, PUBLIC, ROOT, load_config
+from tools import make_numbers
 
 OUT = ROOT / "docs" / "spot_check.csv"
 MANUAL = ["map_car_min", "map_walk_min", "map_walk_dist_km", "reason_if_over_30pct"]
@@ -59,9 +60,13 @@ def summarize(df):
         car = {"car_map_longer_points": f"{(d > 0).sum()}地点", "car_map_shorter_points": f"{(d < 0).sum()}地点",
                "car_map_longer_least_min": float(d[d > 0].min()), "car_map_longer_most_min": float(d[d > 0].max()),
                "car_map_shorter_most_min": float(-d.min()) if d.min() < 0 else 0.0, "car_map_minus_calc_median_min": round(float(d.median()), 1)}
-    j = df["walk_judgement"]
+    j = df["walk_judgement"].fillna("")
+    ng = df[j.str.startswith("外れ")]
+    ratio = ng["calc_walk_dist_m"] / ng["map_walk_dist_m"].fillna(ng[EST_M])
     return {"points": f"{len(df)}地点", **car, "walk_ok_points": f"{j.str.startswith('OK').sum()}地点", "walk_ng_points": f"{j.str.startswith('外れ').sum()}地点",
-            "walk_ng_no": [int(x) for x in df.loc[j.str.startswith("外れ"), "no"]], "walk_uses_estimate": bool(j.str.contains("概算").any())}
+            "walk_ng_no": [int(x) for x in ng["no"]],
+            "walk_ng_calc_over_map": {str(k): f"{v:.0%}" for k, v in zip(ng["no"], ratio)},  # 計算した距離 ÷ 地図アプリの距離
+            "walk_uses_estimate": bool(j.str.contains("概算").any())}
 
 
 def main():
@@ -97,7 +102,9 @@ def main():
     out = out[[c for c in out if c not in MANUAL + RESULT] + MANUAL[:3] + RESULT + MANUAL[3:]]
     out.to_csv(OUT, index=False, encoding="utf-8-sig")
     (PUBLIC / "spot_check.json").write_text(json.dumps(summarize(out), ensure_ascii=False, indent=2), encoding="utf-8")
-    print(out[["no", "calc_car_min", "map_car_min", "car_diff_min", "car_diff_pct", "calc_walk_dist_m", "map_walk_min", EST_M, EST_PCT, "walk_judgement"]].to_string(index=False))
+    print(out[["no", "calc_car_min", "map_car_min", "car_diff_min", "car_diff_pct", "calc_walk_dist_m", "map_walk_dist_m", "walk_diff_pct", "walk_judgement"]].to_string(index=False))
+    make_numbers.main()
+    print("文章の件数が合っているかは python -m tools.check_numbers で確かめてください")
 
 
 if __name__ == "__main__":

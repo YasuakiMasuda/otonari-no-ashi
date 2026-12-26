@@ -40,10 +40,12 @@ python -m pytest               # 受入テスト
 python -m tools.plot_stops     # 停留所の確認図
 python -m tools.make_spot_check  # 地図アプリと照合する10地点の表（記入後にもう一度実行すると差を計算する）
 python -m tools.sensitivity_walk # 歩行用の道路網の感度確認
-python -m tools.make_figures   # 説明資料の図（docs/figures/）と数字の一覧
+python -m tools.make_figures   # 説明資料の図（docs/figures/）と数字の一覧。後ろに screen などと書くと、名前がそれで始まる図だけを作る
 python -m tools.check_pdf_numbers 資料.pdf  # 説明資料の数字を検査
 python -m http.server -d docs  # 画面を手元で確認
 ```
+GTFSの有効期限は、`config/config.yaml` の `feed_must_be_valid_until` を基準に `tests/test_data.py` の `test_feeds_valid_through_review_period` が検査する（期限が足りなければ不合格。`pipeline.run` は警告だけを出して続ける）。定期的に自動で調べる仕組みはない。
+
 生データは `data/raw/`、前処理の結果は `data/interim/` に保存する（どちらもコミットしない）。
 
 - [数字と丸めの対応表](docs/numbers_map.md)、[説明資料用の図](docs/figures/)
@@ -51,11 +53,28 @@ python -m http.server -d docs  # 画面を手元で確認
 - [地域選定の記録](docs/region_decision.md)
 - [データの出典・ライセンス・加工方法](docs/data_sources.md)
 
+## 他の地域への展開
+設定だけで替えられる部分と、君津市に固有の部分がある。設定を替えるだけでは、画面とカードまでは完成しない。他の地域ではまだ試していない。
+
+| 内容 | 場所 | 他の地域で必要な作業 |
+|---|---|---|
+| 市区町村コード、周辺の幅、平面直角座標系 | `config/config.yaml` | 値を替える |
+| 人口・医療機関・行政区域のファイル名とURL | `config/config.yaml` | 都道府県ごとのファイルに替える。県境に近い地域では、隣の県の医療機関は読み込まれない |
+| バスデータ（本数は自由）、代表の平日、必要な有効期限 | `config/config.yaml` | 値を替える。feed_info・calendar・calendar_datesなどのファイルがそろったGTFSが必要 |
+| 歩行速度、所要時間や便数の区切り、紐づけの条件、カードの枚数 | `config/config.yaml` | 値を替える。地図の色分けと便数の区切りは `docs/app.js` にもあるので、合わせて直す |
+| 道路網と地名（OpenStreetMap） | 自動 | 不要（範囲から自動で取得する） |
+| 除く医療機関の名称 | `config/config.yaml` | 「保健所」などは共通で使える。施設名で指定したものは見直す |
+| 市の5地区（合併前の町村）、デマンドタクシーの区域 | `config/config.yaml`、`pipeline/area.py`、`pipeline/districts.py` | 合併前の町村が1つの郡にあれば設定だけで替えられる。そうでない地域では、コードの修正が必要 |
+| 市の計画や制度の引用、提案カードの文章 | `config/external_facts.yaml`、`cards/cards.yaml` | 地域ごとに調べて書き直す |
+| 画面の説明と出典、カードの共通部分 | `docs/index.html`、`docs/app.js`、`tools/make_cards.py` | 市名、きみぴょん号、久留里線、バス事業者の名前を書き直す |
+| 照合する10地点の選び方 | `tools/make_spot_check.py` | 中心部・郊外・東側を分ける経度を直し、人が照合し直す |
+| 受入テスト | `tests/` | 停留所・病院・メッシュの数、緯度経度の範囲、特定のメッシュの値など、君津市の期待値を直す |
+
 ## 限界と今後の課題
 - 医療機関は国土数値情報の2020年度版で、休止・閉院は未反映。
 - 人口は2025年推計（2020年国勢調査ベース）。65歳以上人口には、特別養護老人ホームなどの入所者を含む可能性がある。人数の補正はしていない。
 - 徒歩の経路は、農道や山道も通る。農道・山道を除くと、30分を超える人は5,755人、平均は21.0分になる（[感度確認](docs/data_sources.md)）。
-- 地図アプリとの10地点の照合では、徒歩は7地点が合格、3地点が外れた（徒歩の時間を80m/分で距離に直した概算）。
+- Googleマップの徒歩の距離と比べた10地点の照合では、8地点が合格、2地点（5番・10番）が外れた。外れた2地点はどちらも市街地から離れた場所で、計算した距離のほうが短く、Googleマップの約51%・約64%だった。こうした場所では、徒歩の時間を短く見積もっている可能性がある（[照合の記録](docs/data_sources.md)）。
 - バスに乗った場合の所要時間は計算していない（今後の課題）。
 - 久留里線の代わりのバス（2027年3月導入予定の計画）は、使ったバスデータに入っていない。
 - 使ったバスデータに停留所がない地区にも、予約制のデマンドタクシーなど別の交通手段がある。

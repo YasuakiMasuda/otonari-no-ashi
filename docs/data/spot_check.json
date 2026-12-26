@@ -6,12 +6,15 @@
   "car_map_longer_most_min": 3.4,
   "car_map_shorter_most_min": 2.1,
   "car_map_minus_calc_median_min": 1.2,
-  "walk_ok_points": "7地点",
-  "walk_ng_points": "3地点",
+  "walk_ok_points": "8地点",
+  "walk_ng_points": "2地点",
   "walk_ng_no": [
     5,
-    7,
     10
   ],
-  "walk_uses_estimate": true
+  "walk_ng_calc_over_map": {
+    "5": "51%",
+    "10": "64%"
+  },
+  "walk_uses_estimate": false
 }

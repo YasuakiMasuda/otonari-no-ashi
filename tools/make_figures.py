@@ -1,4 +1,13 @@
-"""説明資料の図を docs/figures/ に作る： python -m tools.make_figures
+"""説明資料の図を docs/figures/ に作る： python -m tools.make_figures [図の名前の先頭 ...]
+
+例： python -m tools.make_figures screen districts_basemap は、名前がそれで始まる図だけを作る。
+
+撮影の手順（すべて自動）
+1. docs/ を手元のサーバーで開く（公開ページと同じHTML・データ。地理院タイルを読むので通信が必要）。
+2. map_*、card_* は、図に不要な部分を隠して撮り、下の余白を切る（幅1600px）。
+3. districts_basemap は、map_* と同じ大きさの地図に同じ範囲を表示し、地区A〜Dの外枠を重ねて撮る。
+4. screen_* は、公開ページを変えずに、決まった大きさの枠の中に開いて撮る。
+   PC：1600×900。スマホ：390×844の表示を、文字がぼやけないよう2倍の細かさ（780×1688px）で撮る。
 
 地図とカードは、公開ページと同じHTMLをChrome（またはEdge）で撮る。場所が違う場合は、環境変数 CHROME に実行ファイルを指定する。
 """
@@ -8,12 +17,14 @@ import logging
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import geopandas as gpd
 import matplotlib
 
 matplotlib.use("Agg")
@@ -35,16 +46,63 @@ article h3 { break-after: avoid; margin-top: 14px; } article li { break-inside: 
 article p { margin: 6px 0; }"""
 
 
+SCREENS = {"screen_car": ("car", 1600, 900, 1), "screen_walk": ("walk", 1600, 900, 1), "screen_bus": ("bus", 1600, 900, 1), "screen_mobile": ("walk", 390, 844, 2)}
+FRAME = '<!DOCTYPE html><body style="margin:0"><iframe src="/index.html#{}" style="display:block;border:0;width:{}px;height:{}px"></iframe></body>'
+# 地図の大きさ・ズームの刻み・余白は、docs/app.js と MAP_CSS に合わせる（同じ範囲を表示するため）
+DISTRICTS = """<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="style.css">
+<style>%s .mark { background: #191919; color: #fff; border: 2px solid #fff; border-radius: 6px; font-weight: 700; text-align: center; line-height: 26px; }</style></head>
+<body><div id="map"></div><div id="legend"><strong>歩いて病院・診療所へ行くことも、バス停へ行くことも難しい4地区（人数は65歳以上）</strong></div>
+<script src="vendor/leaflet/leaflet.js"></script><script>
+const map = L.map("map", { zoomSnap: 0.25 }); map.attributionControl.setPrefix(false);
+L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", { attribution: "地理院タイル｜国土数値情報（国土交通省）を加工｜GTFS（君津市・日東交通）｜© OpenStreetMap contributors" }).addTo(map);
+const get = (f) => fetch(f).then((r) => r.json()), legend = document.getElementById("legend");
+const item = (style, label, cls = "box") => { const s = document.createElement("span"), i = document.createElement("i"); i.className = cls; i.style.cssText = style; s.append(i, label); legend.append(s); };
+Promise.all(["data/mesh_metrics.geojson", "districts.json", "data/bus_stops.geojson", "data/hospitals.geojson"].map(get)).then(([mesh, districts, stops, hospitals]) => {
+  const cells = L.geoJSON(mesh, { style: (f) => f.properties.district ? { fillColor: "#d9641f", fillOpacity: 0.62, color: "#fff", weight: 0.6 } : { fillColor: "#555", fillOpacity: 0.16, color: "#fff", weight: 0.6 } }).addTo(map);
+  map.fitBounds(cells.getBounds(), { padding: [8, 8] });
+  L.geoJSON(districts, { style: { fill: false, color: "#191919", weight: 2.5 } }).addTo(map);
+  const dots = (data, color, radius) => L.geoJSON(data, { pointToLayer: (f, at) => L.circleMarker(at, { fillColor: color, color: "#fff", weight: 1, fillOpacity: 1, radius }) }).addTo(map);
+  dots(stops, "#191919", 2.4); dots(hospitals, "#1757ac", 4.5);
+  for (const { properties: p } of districts.features) {
+    L.marker([p.lat, p.lon], { icon: L.divIcon({ className: "mark", html: p.id, iconSize: [28, 28] }) }).addTo(map);
+    item("", `${p.id} ${p.name} ${p.pop_65plus.toLocaleString("ja-JP")}人`, "none");
+  }
+  item("background:#e08a56", "取り上げた地区"); item("background:#dcdcdc", "その他の、人が住むメッシュ");
+  item("width:10px;height:10px;background:#1757ac", "病院・診療所", "dot"); item("width:6px;height:6px;background:#191919", "平日に便があるバス停", "dot");
+});
+</script></body></html>""".replace("%s", MAP_CSS)
+
+
+@functools.cache
+def districts_json():
+    crs = load_config()["region"]["projected_crs"]
+    facts = json.loads((PUBLIC / "facts.json").read_text(encoding="utf-8"))
+    rows = make_cards.outlines(facts, gpd.read_file(PUBLIC / "mesh_metrics.geojson").to_crs(crs), crs)
+    at = gpd.GeoSeries([p for *_, p in rows], crs=crs).to_crs(4326)
+    shape = [s.to_crs(4326).iloc[0] for _, s, _ in rows]
+    return gpd.GeoDataFrame({"id": [d["id"] for d, *_ in rows], "name": [d["name"] for d, *_ in rows], "pop_65plus": [d["pop_65plus"] for d, *_ in rows],
+                             "lat": at.y, "lon": at.x}, geometry=shape, crs=4326).to_json()
+
+
 class Handler(SimpleHTTPRequestHandler):
-    """/map.html と /card-A.html に、図に不要な部分を隠すCSSを足して返す。"""
+    """docs/ のほかに、撮影用のページ（/map.html、/card-A.html、/districts.html、/screen_car.html など）を返す。"""
 
     def do_GET(self):
         name = self.path.split("?")[0].strip("/")
+        body = None
         if name == "map.html" or name.startswith("card-"):
             page, css = ("index.html", MAP_CSS) if name == "map.html" else ("cards.html", CARD_CSS % name[5])
-            body = (ROOT / "docs" / page).read_text(encoding="utf-8").replace("</head>", f"<style>{css}</style></head>").encode()
+            body = (ROOT / "docs" / page).read_text(encoding="utf-8").replace("</head>", f"<style>{css}</style></head>")
+        elif name == "districts.html":
+            body = DISTRICTS
+        elif name == "districts.json":
+            body = districts_json()
+        elif name.removesuffix(".html") in SCREENS:
+            body = FRAME.format(*SCREENS[name.removesuffix(".html")][:3])
+        if body is not None:
+            body = body.encode()
             self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Type", "application/json" if name.endswith(".json") else "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
@@ -67,13 +125,21 @@ def crop_bottom(path):
     return im.height - rows[-1] > 32
 
 
-def shoot(browser, url, path, height, scale):
+def shoot(browser, url, path, height, scale, width=None, clip=None):
+    """clip（幅, 高さ。px）があれば左上からその大きさに切り、なければ下の余白だけを切る。"""
     for _ in range(4):  # 描画の前に撮れて白紙になることがあるので、撮り直す
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as prof:
             subprocess.run([browser, "--headless", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={prof}", f"--force-device-scale-factor={scale}",
-                            f"--window-size={WIDTH // scale},{height}", "--virtual-time-budget=20000", f"--screenshot={path}", url],
+                            f"--window-size={width or WIDTH // scale},{height}", "--virtual-time-budget=20000", f"--screenshot={path}", url],
                            check=True, capture_output=True, timeout=120)
-        done = crop_bottom(path)
+        if clip:
+            im = Image.open(path).convert("RGB").crop((0, 0, *clip))
+            im.save(path)
+            done = np.asarray(im).std() > 20 or None  # ほぼ白紙なら撮り直す
+        else:
+            done = crop_bottom(path)
+            if done and np.asarray(Image.open(path).convert("L"))[:800].std() < 10:  # 地図の読み込みが間に合っていない
+                done = None
         if done:
             return
         if done is False:
@@ -107,22 +173,28 @@ def bands_chart(summary):
 
 
 def main():
+    wanted = tuple(sys.argv[1:]) or ("",)
     browser = next((p for b in BROWSERS if b and (p := shutil.which(b) or (b if Path(b).is_file() else None))), None)
     if not browser:
         raise SystemExit("ChromeかEdgeが見つかりません。環境変数 CHROME に実行ファイルを指定してください")
     OUT.mkdir(parents=True, exist_ok=True)
     facts = json.loads((PUBLIC / "facts.json").read_text(encoding="utf-8"))
     summary = json.loads((PUBLIC / "summary.json").read_text(encoding="utf-8"))
+    districts_json()  # 撮影中に待たせないよう、先に作っておく
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=str(ROOT / "docs")))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}"
     jobs = [(f"{base}/map.html#{k}", OUT / f"map_{i}_{k}.png", 1000, 2) for i, k in enumerate(("car", "walk", "gap", "bus"), 1)]
     jobs += [(f"{base}/card-{d['id']}.html", OUT / f"card_{d['id']}.png", 2600, 1) for d in facts["districts"]]
+    jobs += [(f"{base}/districts.html", OUT / "districts_basemap.png", 1000, 2)]
+    jobs += [(f"{base}/{k}.html", OUT / f"{k}.png", h + 200, x, w + 200, (w * x, h * x)) for k, (_, w, h, x) in SCREENS.items()]
     with ThreadPoolExecutor(3) as ex:
-        list(ex.map(lambda j: shoot(browser, *j), jobs))
+        list(ex.map(lambda j: shoot(browser, *j), [j for j in jobs if j[1].stem.startswith(wanted)]))
     server.shutdown()
-    bands_chart(summary)
-    make_cards.draw(facts, load_config()["region"]["projected_crs"], OUT / "districts.png", WIDTH)
+    if "bands".startswith(wanted):
+        bands_chart(summary)
+    if "districts".startswith(wanted):
+        make_cards.draw(facts, load_config()["region"]["projected_crs"], OUT / "districts.png", WIDTH)
     make_numbers.main()
     print("\n".join(f"{p.name} {Image.open(p).size}" for p in sorted(OUT.glob("*.png"))))
 

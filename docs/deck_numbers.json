@@ -1,5 +1,5 @@
 {
-  "note": "説明資料で使う数字。display をそのまま写す。docs/data/ から機械的に作成",
+  "note": "説明資料で使う数字。display をそのまま写す。use_in_deck が false のものは資料に使わない。docs/data/ から機械的に作成",
   "numbers": [
     {
       "label": "65歳以上人口（市全体）",
@@ -8,6 +8,7 @@
       "display": "27,428人",
       "rounding": "整数",
       "source": "docs/data/summary.json: pop_65plus",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -17,6 +18,7 @@
       "display": "516メッシュ",
       "rounding": "整数",
       "source": "docs/data/summary.json: meshes",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -26,6 +28,7 @@
       "display": "5,706人",
       "rounding": "整数",
       "source": "docs/data/summary.json: elderly_pop_over_threshold",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -37,6 +40,7 @@
       "display": "20.8%",
       "rounding": "%の小数第1位（元の値は小数第3位まで）",
       "source": "docs/data/summary.json: elderly_share_over_threshold",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -46,6 +50,7 @@
       "display": "1.9分",
       "rounding": "小数第1位",
       "source": "docs/data/summary.json: weighted_mean_min > car",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -57,6 +62,7 @@
       "display": "20.6分",
       "rounding": "小数第1位",
       "source": "docs/data/summary.json: weighted_mean_min > walk_only",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -68,6 +74,7 @@
       "display": "18.6分",
       "rounding": "小数第1位",
       "source": "docs/data/summary.json: weighted_mean_min > gap",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -79,6 +86,7 @@
       "display": "18.7分",
       "rounding": "小数第1位",
       "source": "docs/data/summary.json: walk_mean_minus_car_mean_min",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -90,6 +98,7 @@
       "display": "27,004人",
       "rounding": "整数",
       "source": "docs/data/summary.json: pop_65plus_by_band > car > 0-10",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -101,6 +110,7 @@
       "display": "424人",
       "rounding": "整数",
       "source": "docs/data/summary.json: pop_65plus_by_band > car > 10-20",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -112,6 +122,7 @@
       "display": "0人",
       "rounding": "整数",
       "source": "docs/data/summary.json: pop_65plus_by_band > car > 20-30",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md",
         "docs/cards.html"
@@ -124,6 +135,7 @@
       "display": "0人",
       "rounding": "整数",
       "source": "docs/data/summary.json: pop_65plus_by_band > car > 30+",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md",
         "docs/cards.html"
@@ -136,6 +148,7 @@
       "display": "11,577人",
       "rounding": "整数",
       "source": "docs/data/summary.json: pop_65plus_by_band > walk_only > 0-10",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -147,6 +160,7 @@
       "display": "7,374人",
       "rounding": "整数",
       "source": "docs/data/summary.json: pop_65plus_by_band > walk_only > 10-20",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -158,6 +172,7 @@
       "display": "2,771人",
       "rounding": "整数",
       "source": "docs/data/summary.json: pop_65plus_by_band > walk_only > 20-30",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -169,6 +184,7 @@
       "display": "5,706人",
       "rounding": "整数",
       "source": "docs/data/summary.json: pop_65plus_by_band > walk_only > 30+",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -180,6 +196,7 @@
       "display": "73.7%",
       "rounding": "%の小数第1位（元の値は小数第3位まで）",
       "source": "docs/data/summary.json: bus_coverage_straight_500m > any",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -189,6 +206,7 @@
       "display": "73.6%",
       "rounding": "%の小数第1位（元の値は小数第3位まで）",
       "source": "docs/data/summary.json: bus_coverage_straight_500m > trips_8plus",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -198,6 +216,7 @@
       "display": "44.7%",
       "rounding": "%の小数第1位（元の値は小数第3位まで）",
       "source": "docs/data/summary.json: bus_coverage_straight_500m > trips_30plus",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -207,6 +226,7 @@
       "display": "43施設",
       "rounding": "整数",
       "source": "docs/data/summary.json: sensitivity_medical > published > facilities_in_city",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -216,6 +236,7 @@
       "display": "0.97分",
       "rounding": "小数第2位",
       "source": "docs/data/summary.json: snap > walk_added_min",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -227,6 +248,7 @@
       "display": "3,979人",
       "rounding": "整数",
       "source": "docs/data/facts.json: all_districts > pop_65plus",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md",
         "docs/cards.html"
@@ -239,6 +261,7 @@
       "display": "14.5%",
       "rounding": "%の小数第1位（元の値は小数第3位まで）",
       "source": "docs/data/facts.json: all_districts > share_of_city_65plus",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md",
         "docs/cards.html"
@@ -251,6 +274,7 @@
       "display": "2,956人",
       "rounding": "整数",
       "source": "docs/data/facts.json: all_districts > cards_pop_65plus",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -262,6 +286,7 @@
       "display": "向郷付近",
       "rounding": "なし",
       "source": "docs/data/facts.json: districts > 0 > name",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -273,6 +298,7 @@
       "display": "1,795人",
       "rounding": "整数",
       "source": "docs/data/facts.json: districts > 0 > pop_65plus",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -284,6 +310,7 @@
       "display": "6.5%",
       "rounding": "%の小数第1位（元の値は小数第3位まで）",
       "source": "docs/data/facts.json: districts > 0 > share_of_city_65plus",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -295,6 +322,7 @@
       "display": "43.0分",
       "rounding": "小数第1位",
       "source": "docs/data/facts.json: districts > 0 > walk_only_mean_min",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -306,6 +334,7 @@
       "display": "4.1分",
       "rounding": "小数第1位",
       "source": "docs/data/facts.json: districts > 0 > car_mean_min",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -317,6 +346,7 @@
       "display": "125.8分",
       "rounding": "小数第1位",
       "source": "docs/data/facts.json: districts > 0 > bus_stop_walk_mean_min",
+      "use_in_deck": false,
       "same_text_found_in": []
     },
     {
@@ -326,6 +356,7 @@
       "display": "2.3km",
       "rounding": "小数第1位",
       "source": "docs/data/facts.json: districts > 0 > bus_stop_straight_nearest_km",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -337,6 +368,7 @@
       "display": "5便",
       "rounding": "整数",
       "source": "docs/data/facts.json: districts > 0 > trips_lowest",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -346,6 +378,7 @@
       "display": "26便",
       "rounding": "整数",
       "source": "docs/data/facts.json: districts > 0 > trips_highest",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -355,9 +388,20 @@
       "display": "136人",
       "rounding": "整数",
       "source": "docs/data/facts.json: districts > 0 > trial_one_stop_pop_65plus",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
+    },
+    {
+      "label": "地区A 試算：停留所を1か所足したときに届く割合（上の人数÷地区の65歳以上人口）",
+      "value": 0.076,
+      "unit": "%",
+      "display": "8%",
+      "rounding": "%の整数",
+      "source": "docs/data/facts.json: districts > 0 > trial_one_stop_pop_65plus ÷ pop_65plus",
+      "use_in_deck": true,
+      "same_text_found_in": []
     },
     {
       "label": "地区B 名前",
@@ -366,6 +410,7 @@
       "display": "尾車付近",
       "rounding": "なし",
       "source": "docs/data/facts.json: districts > 1 > name",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -377,6 +422,7 @@
       "display": "499人",
       "rounding": "整数",
       "source": "docs/data/facts.json: districts > 1 > pop_65plus",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -388,6 +434,7 @@
       "display": "1.8%",
       "rounding": "%の小数第1位（元の値は小数第3位まで）",
       "source": "docs/data/facts.json: districts > 1 > share_of_city_65plus",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -399,6 +446,7 @@
       "display": "50.4分",
       "rounding": "小数第1位",
       "source": "docs/data/facts.json: districts > 1 > walk_only_mean_min",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -410,6 +458,7 @@
       "display": "4.9分",
       "rounding": "小数第1位",
       "source": "docs/data/facts.json: districts > 1 > car_mean_min",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -421,6 +470,7 @@
       "display": "28.8分",
       "rounding": "小数第1位",
       "source": "docs/data/facts.json: districts > 1 > bus_stop_walk_mean_min",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -432,6 +482,7 @@
       "display": "0.5km",
       "rounding": "小数第1位",
       "source": "docs/data/facts.json: districts > 1 > bus_stop_straight_nearest_km",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -441,6 +492,7 @@
       "display": "7便",
       "rounding": "整数",
       "source": "docs/data/facts.json: districts > 1 > trips_lowest",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/app.js"
       ]
@@ -452,6 +504,7 @@
       "display": "36便",
       "rounding": "整数",
       "source": "docs/data/facts.json: districts > 1 > trips_highest",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -463,9 +516,20 @@
       "display": "114人",
       "rounding": "整数",
       "source": "docs/data/facts.json: districts > 1 > trial_one_stop_pop_65plus",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
+    },
+    {
+      "label": "地区B 試算：停留所を1か所足したときに届く割合（上の人数÷地区の65歳以上人口）",
+      "value": 0.228,
+      "unit": "%",
+      "display": "23%",
+      "rounding": "%の整数",
+      "source": "docs/data/facts.json: districts > 1 > trial_one_stop_pop_65plus ÷ pop_65plus",
+      "use_in_deck": true,
+      "same_text_found_in": []
     },
     {
       "label": "地区C 名前",
@@ -474,6 +538,7 @@
       "display": "吉野付近",
       "rounding": "なし",
       "source": "docs/data/facts.json: districts > 2 > name",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -485,6 +550,7 @@
       "display": "359人",
       "rounding": "整数",
       "source": "docs/data/facts.json: districts > 2 > pop_65plus",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -496,6 +562,7 @@
       "display": "1.3%",
       "rounding": "%の小数第1位（元の値は小数第3位まで）",
       "source": "docs/data/facts.json: districts > 2 > share_of_city_65plus",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -507,6 +574,7 @@
       "display": "47.5分",
       "rounding": "小数第1位",
       "source": "docs/data/facts.json: districts > 2 > walk_only_mean_min",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -518,6 +586,7 @@
       "display": "4.7分",
       "rounding": "小数第1位",
       "source": "docs/data/facts.json: districts > 2 > car_mean_min",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -529,6 +598,7 @@
       "display": "169.1分",
       "rounding": "小数第1位",
       "source": "docs/data/facts.json: districts > 2 > bus_stop_walk_mean_min",
+      "use_in_deck": false,
       "same_text_found_in": []
     },
     {
@@ -538,6 +608,7 @@
       "display": "5.9km",
       "rounding": "小数第1位",
       "source": "docs/data/facts.json: districts > 2 > bus_stop_straight_nearest_km",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -549,6 +620,7 @@
       "display": "10便",
       "rounding": "整数",
       "source": "docs/data/facts.json: districts > 2 > trips_lowest",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -558,6 +630,7 @@
       "display": "10便",
       "rounding": "整数",
       "source": "docs/data/facts.json: districts > 2 > trips_highest",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -567,9 +640,20 @@
       "display": "111人",
       "rounding": "整数",
       "source": "docs/data/facts.json: districts > 2 > trial_one_stop_pop_65plus",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
+    },
+    {
+      "label": "地区C 試算：停留所を1か所足したときに届く割合（上の人数÷地区の65歳以上人口）",
+      "value": 0.309,
+      "unit": "%",
+      "display": "31%",
+      "rounding": "%の整数",
+      "source": "docs/data/facts.json: districts > 2 > trial_one_stop_pop_65plus ÷ pop_65plus",
+      "use_in_deck": true,
+      "same_text_found_in": []
     },
     {
       "label": "地区D 名前",
@@ -578,6 +662,7 @@
       "display": "大井戸付近",
       "rounding": "なし",
       "source": "docs/data/facts.json: districts > 3 > name",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -589,6 +674,7 @@
       "display": "303人",
       "rounding": "整数",
       "source": "docs/data/facts.json: districts > 3 > pop_65plus",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -600,6 +686,7 @@
       "display": "1.1%",
       "rounding": "%の小数第1位（元の値は小数第3位まで）",
       "source": "docs/data/facts.json: districts > 3 > share_of_city_65plus",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -611,6 +698,7 @@
       "display": "60.8分",
       "rounding": "小数第1位",
       "source": "docs/data/facts.json: districts > 3 > walk_only_mean_min",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -622,6 +710,7 @@
       "display": "5.4分",
       "rounding": "小数第1位",
       "source": "docs/data/facts.json: districts > 3 > car_mean_min",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -633,6 +722,7 @@
       "display": "18.1分",
       "rounding": "小数第1位",
       "source": "docs/data/facts.json: districts > 3 > bus_stop_walk_mean_min",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -644,6 +734,7 @@
       "display": "0.5km",
       "rounding": "小数第1位",
       "source": "docs/data/facts.json: districts > 3 > bus_stop_straight_nearest_km",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -653,6 +744,7 @@
       "display": "10便",
       "rounding": "整数",
       "source": "docs/data/facts.json: districts > 3 > trips_lowest",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -662,6 +754,7 @@
       "display": "37便",
       "rounding": "整数",
       "source": "docs/data/facts.json: districts > 3 > trips_highest",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
@@ -673,9 +766,20 @@
       "display": "98人",
       "rounding": "整数",
       "source": "docs/data/facts.json: districts > 3 > trial_one_stop_pop_65plus",
+      "use_in_deck": true,
       "same_text_found_in": [
         "docs/cards.html"
       ]
+    },
+    {
+      "label": "地区D 試算：停留所を1か所足したときに届く割合（上の人数÷地区の65歳以上人口）",
+      "value": 0.323,
+      "unit": "%",
+      "display": "32%",
+      "rounding": "%の整数",
+      "source": "docs/data/facts.json: districts > 3 > trial_one_stop_pop_65plus ÷ pop_65plus",
+      "use_in_deck": true,
+      "same_text_found_in": []
     },
     {
       "label": "照合 地点の数",
@@ -684,6 +788,7 @@
       "display": "10地点",
       "rounding": "なし",
       "source": "docs/data/spot_check.json: points",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md",
         "docs/index.html",
@@ -692,22 +797,48 @@
     },
     {
       "label": "照合 徒歩が合格した地点",
-      "value": "7地点",
+      "value": "8地点",
       "unit": "",
-      "display": "7地点",
+      "display": "8地点",
       "rounding": "なし",
       "source": "docs/data/spot_check.json: walk_ok_points",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
     },
     {
       "label": "照合 徒歩が外れた地点",
-      "value": "3地点",
+      "value": "2地点",
       "unit": "",
-      "display": "3地点",
+      "display": "2地点",
       "rounding": "なし",
       "source": "docs/data/spot_check.json: walk_ng_points",
+      "use_in_deck": true,
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "照合 徒歩：5番の計算した距離÷地図アプリの距離",
+      "value": "51%",
+      "unit": "",
+      "display": "51%",
+      "rounding": "なし",
+      "source": "docs/data/spot_check.json: walk_ng_calc_over_map > 5",
+      "use_in_deck": true,
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "照合 徒歩：10番の計算した距離÷地図アプリの距離",
+      "value": "64%",
+      "unit": "",
+      "display": "64%",
+      "rounding": "なし",
+      "source": "docs/data/spot_check.json: walk_ng_calc_over_map > 10",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -719,6 +850,7 @@
       "display": "9地点",
       "rounding": "なし",
       "source": "docs/data/spot_check.json: car_map_longer_points",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md",
         "docs/index.html",
@@ -732,6 +864,7 @@
       "display": "0.4分",
       "rounding": "小数第1位",
       "source": "docs/data/spot_check.json: car_map_longer_least_min",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -741,6 +874,7 @@
       "display": "3.4分",
       "rounding": "小数第1位",
       "source": "docs/data/spot_check.json: car_map_longer_most_min",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md",
         "docs/index.html",
@@ -754,6 +888,7 @@
       "display": "1地点",
       "rounding": "なし",
       "source": "docs/data/spot_check.json: car_map_shorter_points",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md",
         "docs/index.html",
@@ -767,6 +902,7 @@
       "display": "2.1分",
       "rounding": "小数第1位",
       "source": "docs/data/spot_check.json: car_map_shorter_most_min",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md",
         "docs/index.html",
@@ -780,6 +916,7 @@
       "display": "5,693人",
       "rounding": "整数",
       "source": "docs/data/sensitivity_walk.json: 除外なし（比較用） > elderly_pop_over_threshold",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -789,6 +926,7 @@
       "display": "20.8%",
       "rounding": "%の小数第1位（元の値は小数第3位まで）",
       "source": "docs/data/sensitivity_walk.json: 除外なし（比較用） > share_over_threshold",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -798,6 +936,7 @@
       "display": "20.6分",
       "rounding": "小数第1位",
       "source": "docs/data/sensitivity_walk.json: 除外なし（比較用） > walk_only_mean_min",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -809,6 +948,7 @@
       "display": "5,755人",
       "rounding": "整数",
       "source": "docs/data/sensitivity_walk.json: 農道・林道（track）を除く > elderly_pop_over_threshold",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -820,6 +960,7 @@
       "display": "21.0%",
       "rounding": "%の小数第1位（元の値は小数第3位まで）",
       "source": "docs/data/sensitivity_walk.json: 農道・林道（track）を除く > share_over_threshold",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -829,6 +970,7 @@
       "display": "20.8分",
       "rounding": "小数第1位",
       "source": "docs/data/sensitivity_walk.json: 農道・林道（track）を除く > walk_only_mean_min",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -838,6 +980,7 @@
       "display": "5,755人",
       "rounding": "整数",
       "source": "docs/data/sensitivity_walk.json: 農道・林道・山道・階段を除く > elderly_pop_over_threshold",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -849,6 +992,7 @@
       "display": "21.0%",
       "rounding": "%の小数第1位（元の値は小数第3位まで）",
       "source": "docs/data/sensitivity_walk.json: 農道・林道・山道・階段を除く > share_over_threshold",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -858,6 +1002,7 @@
       "display": "21.0分",
       "rounding": "小数第1位",
       "source": "docs/data/sensitivity_walk.json: 農道・林道・山道・階段を除く > walk_only_mean_min",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -869,6 +1014,7 @@
       "display": "5,755人",
       "rounding": "整数",
       "source": "docs/data/sensitivity_walk.json: 車道のみ（住宅道路以上） > elderly_pop_over_threshold",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]
@@ -880,6 +1026,7 @@
       "display": "21.0%",
       "rounding": "%の小数第1位（元の値は小数第3位まで）",
       "source": "docs/data/sensitivity_walk.json: 車道のみ（住宅道路以上） > share_over_threshold",
+      "use_in_deck": true,
       "same_text_found_in": []
     },
     {
@@ -889,6 +1036,7 @@
       "display": "21.0分",
       "rounding": "小数第1位",
       "source": "docs/data/sensitivity_walk.json: 車道のみ（住宅道路以上） > walk_only_mean_min",
+      "use_in_deck": true,
       "same_text_found_in": [
         "README.md"
       ]

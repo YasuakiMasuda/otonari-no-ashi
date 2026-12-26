@@ -5,20 +5,23 @@ docs/deck_numbers.json（値・表示・出どころ）と docs/numbers_map.md�
 import json
 import re
 
+import yaml
+
 from pipeline.config import PUBLIC, ROOT
-from tools.check_numbers import FILES, visible_text
+from tools.check_numbers import FILES, TRIAL_SHARE, visible_text
 
 JSON_OUT, MD_OUT = ROOT / "docs" / "deck_numbers.json", ROOT / "docs" / "numbers_map.md"
 INT = ("整数", lambda v, u: f"{v:,}{u}")
 ONE = ("小数第1位", lambda v, u: f"{v:.1f}{u}")
 PCT = ("%の小数第1位（元の値は小数第3位まで）", lambda v, u: f"{v * 100:.1f}{u}")
+PCT0 = ("%の整数", lambda v, u: f"{v * 100:.0f}{u}")
 TEXT = ("なし", lambda v, u: str(v))
 NAMES = {"car": "車で", "walk_only": "徒歩のみ", "gap": "差（徒歩のみ−車）"}
 BANDS = {"0-10": "10分まで", "10-20": "10分超〜20分", "20-30": "20分超〜30分", "30+": "30分超"}
 
 
 def items(data):
-    """(項目, ファイル, 値の場所, 単位, 丸め)。値そのものは書かない。"""
+    """(項目, ファイル, 値の場所, 単位, 丸め)。値そのものは書かない。場所の中の (a, b) は a÷b。"""
     s = lambda label, path, unit, r: (label, "summary", path, unit, r)
     out = [
         s("65歳以上人口（市全体）", ["pop_65plus"], "人", INT),
@@ -42,10 +45,12 @@ def items(data):
                                     ("徒歩のみの平均", "walk_only_mean_min", "分", ONE), ("車の平均", "car_mean_min", "分", ONE),
                                     ("最寄りのバス停まで徒歩の平均", "bus_stop_walk_mean_min", "分", ONE), ("最寄りの停留所まで直線（いちばん近い場所）", "bus_stop_straight_nearest_km", "km", ONE),
                                     ("平日の便数の最小（両方向合計）", "trips_lowest", "便", INT), ("平日の便数の最大（両方向合計）", "trips_highest", "便", INT),
-                                    ("試算：停留所を1か所足したとき500m圏に入る65歳以上人口の最大", "trial_one_stop_pop_65plus", "人", INT)):
+                                    ("試算：停留所を1か所足したとき500m圏に入る65歳以上人口の最大", "trial_one_stop_pop_65plus", "人", INT),
+                                    ("試算：停留所を1か所足したときに届く割合（上の人数÷地区の65歳以上人口）", TRIAL_SHARE, "%", PCT0)):
             out.append((f"地区{d['id']} {label}", "facts", ["districts", i, key], unit, r))
     p = lambda label, key, unit, r: (f"照合 {label}", "spot_check", [key], unit, r)
     out += [p("地点の数", "points", "", TEXT), p("徒歩が合格した地点", "walk_ok_points", "", TEXT), p("徒歩が外れた地点", "walk_ng_points", "", TEXT),
+            *[(f"照合 徒歩：{k}番の計算した距離÷地図アプリの距離", "spot_check", ["walk_ng_calc_over_map", k], "", TEXT) for k in data["spot_check"]["walk_ng_calc_over_map"]],
             p("車：地図アプリのほうが長い地点", "car_map_longer_points", "", TEXT), p("車：長い分の最小", "car_map_longer_least_min", "分", ONE),
             p("車：長い分の最大", "car_map_longer_most_min", "分", ONE), p("車：地図アプリのほうが短い地点", "car_map_shorter_points", "", TEXT),
             p("車：短い分の最大", "car_map_shorter_most_min", "分", ONE)]
@@ -59,23 +64,30 @@ def items(data):
 def build():
     data = {f: json.loads((PUBLIC / f"{f}.json").read_text(encoding="utf-8")) for f in ("summary", "facts", "spot_check", "sensitivity_walk")}
     texts = {f: visible_text(f, (ROOT / f).read_text(encoding="utf-8")) for f in FILES}
+    cards = yaml.safe_load((ROOT / "cards" / "cards.yaml").read_text(encoding="utf-8"))
+    # 近くに停留所がない地区では、遠くの停留所まで歩く時間を資料に使わない（直線距離のkmを使う）
+    hidden = {("districts", i, "bus_stop_walk_mean_min") for i, d in enumerate(data["facts"]["districts"]) if not cards[d["id"]]["stops_in_data"]}
     rows = []
     for label, file, path, unit, (rule, show) in items(data):
         v = data[file]
         for k in path:
-            v = v[k]
+            v = round(v[k[0]] / v[k[1]], 3) if isinstance(k, tuple) else v[k]
         display = show(v, unit)
         where = [f for f, t in texts.items() if re.search(rf"(?<![\d.,]){re.escape(display)}", t)]
         rows.append({"label": label, "value": v, "unit": unit, "display": display, "rounding": rule,
-                     "source": f"docs/data/{file}.json: {' > '.join(map(str, path))}", "same_text_found_in": where})
+                     "source": f"docs/data/{file}.json: {' > '.join(' ÷ '.join(k) if isinstance(k, tuple) else str(k) for k in path)}",
+                     "use_in_deck": tuple(path) not in hidden, "same_text_found_in": where})
     return rows
 
 
-def main():
-    rows = build()
-    JSON_OUT.write_text(json.dumps({"note": "説明資料で使う数字。display をそのまま写す。docs/data/ から機械的に作成", "numbers": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
-    table = "\n".join(f"| {r['label']} | {r['display']} | {r['rounding']} | `{r['source'].removeprefix('docs/data/')}` | {'、'.join(f.removeprefix('docs/') for f in r['same_text_found_in']) or '—'} |" for r in rows)
-    MD_OUT.write_text(f"""# 数字と丸めの対応表
+def render_json(rows):
+    note = "説明資料で使う数字。display をそのまま写す。use_in_deck が false のものは資料に使わない。docs/data/ から機械的に作成"
+    return json.dumps({"note": note, "numbers": rows}, ensure_ascii=False, indent=2)
+
+
+def render_md(rows):
+    table = "\n".join(f"| {r['label']}{'' if r['use_in_deck'] else '（**資料では使わない**）'} | {r['display']} | {r['rounding']} | `{r['source'].removeprefix('docs/data/')}` | {'、'.join(f.removeprefix('docs/') for f in r['same_text_found_in']) or '—'} |" for r in rows)
+    return f"""# 数字と丸めの対応表
 
 `python -m tools.make_numbers` で作る。手で直さない。資料では「表示」をそのまま使う。
 
@@ -87,7 +99,13 @@ def main():
 | 項目 | 表示 | 丸め | 値の場所（docs/data/） | 同じ表記がある場所 |
 |---|---|---|---|---|
 {table}
-""", encoding="utf-8")
+"""
+
+
+def main():
+    rows = build()
+    JSON_OUT.write_text(render_json(rows), encoding="utf-8")
+    MD_OUT.write_text(render_md(rows), encoding="utf-8")
     print(f"{JSON_OUT.name}、{MD_OUT.name}：{len(rows)}件")
 
 

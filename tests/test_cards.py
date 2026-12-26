@@ -71,6 +71,31 @@ def test_check_finds_wrong_numbers(text, bad):
     assert len(check_numbers.check("x.md", text, ok)) == bad
 
 
+@pytest.mark.parametrize("text,bad", [
+    ("8地点が合格、2地点（5番・10番）が外れた", 0), ("合格 8地点／外れ 2地点", 0), ("照合で外れた2地点", 0),
+    ("7地点が合格、3地点（5番・7番・10番）が外れた", 2), ("合格：７地点", 1), ("照合で外れた3地点", 1),
+    ("9地点が合格", 1),  # 車の件数にある「9地点」でも、意味が違えば通さない
+])
+def test_spot_check_counts_are_checked_by_meaning(text, bad):
+    assert len(check_numbers.check_claims("x.md", text, {"walk_ok_points": "8地点", "walk_ng_points": "2地点"})) == bad
+
+
+def test_documents_and_generated_files_match_the_spot_check():
+    spot = json.loads((PUBLIC / "spot_check.json").read_text(encoding="utf-8"))
+    for f in check_numbers.CLAIM_FILES:
+        assert check_numbers.check_claims(f, check_numbers.visible_text(f, (ROOT / f).read_text(encoding="utf-8")), spot) == []
+    assert check_numbers.stale() == []
+
+
+def test_stale_deck_numbers_are_detected(monkeypatch):
+    from tools import make_numbers
+
+    # 照合の件数だけが変わり、一覧を作り直していない状態
+    render = make_numbers.render_json
+    monkeypatch.setattr(make_numbers, "render_json", lambda rows: render(rows).replace("8地点", "9地点"))
+    assert len(check_numbers.stale()) == 1
+
+
 def test_every_mesh_has_a_city_area(facts):
     for r in facts["districts"]:
         assert sum(a["meshes"] for a in r["city_areas"].values()) == r["meshes"]
@@ -86,6 +111,8 @@ def test_deck_numbers_are_up_to_date():
     assert saved == make_numbers.build()
     ok = check_numbers.load_allowed()
     assert [r for r in saved if check_numbers.check_text("x", r["display"], ok)] == []
+    # 近くに停留所がない地区（A・C）の、停留所まで歩く平均だけは資料で使わない
+    assert [r["label"] for r in saved if not r["use_in_deck"]] == ["地区A 最寄りのバス停まで徒歩の平均", "地区C 最寄りのバス停まで徒歩の平均"]
 
 
 def test_spot_check_judgement():

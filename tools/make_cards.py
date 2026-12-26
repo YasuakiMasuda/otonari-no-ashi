@@ -128,6 +128,15 @@ def render(facts, cards, spot):
 """
 
 
+def outlines(facts, m, crs):
+    """[(地区の集計値, 外枠, 記号を置く点)]。記号は人口の最も多いメッシュに置く。"""
+    out = []
+    for d in facts["districts"]:
+        g = m[m["district"] == d["id"]]
+        out.append((d, gpd.GeoSeries([g.buffer(1).union_all()], crs=crs), g.geometry.loc[g["pop_65plus"].idxmax()].centroid))
+    return out
+
+
 def draw(facts, crs, path=MAP, width=1100):
     logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
     plt.rcParams["font.family"] = ["Yu Gothic", "Meiryo", "Noto Sans CJK JP", "sans-serif"]
@@ -139,10 +148,8 @@ def draw(facts, crs, path=MAP, width=1100):
     m[m["district"] != ""].plot(ax=ax, color="#d9641f", edgecolor="#fff", linewidth=0.4)
     stops.plot(ax=ax, color="#191919", markersize=7)
     hosp.plot(ax=ax, color="#1757ac", markersize=42, edgecolor="#fff", linewidth=0.8)
-    for d in facts["districts"]:  # 地区を隠さないよう、記号だけを人口の最も多いメッシュに置き、名前と人数は凡例に出す
-        g = m[m["district"] == d["id"]]
-        gpd.GeoSeries([g.buffer(1).union_all()], crs=crs).boundary.plot(ax=ax, color="#191919", linewidth=1.6)
-        p = g.geometry.loc[g["pop_65plus"].idxmax()].centroid
+    for d, shape, p in outlines(facts, m, crs):  # 地区を隠さないよう、記号だけを置き、名前と人数は凡例に出す
+        shape.boundary.plot(ax=ax, color="#191919", linewidth=1.6)
         ax.annotate(d["id"], (p.x, p.y), ha="center", va="center", fontsize=14, fontweight="bold", color="#fff",
                     bbox={"boxstyle": "round,pad=0.25", "fc": "#191919", "ec": "#fff", "lw": 1.5})
         ax.plot([], [], marker=f"${d['id']}$", ls="", color="#191919", markersize=11, label=f"{d['name']} {d['pop_65plus']:,}人")

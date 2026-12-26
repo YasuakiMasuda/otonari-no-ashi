@@ -1,7 +1,9 @@
 """文章の中の数字が、計算プログラムの出力（docs/data/ の facts, summary, spot_check, sensitivity_walk）にあるかを調べる： python -m tools.check_numbers
 
-対象は README.md、docs/index.html、docs/cards.html、docs/app.js の日本語の文字列。
-数字と単位の組で比べ、見つからなければ場所を表示して終了コード1を返す。
+1. README.md、docs/index.html、docs/cards.html、docs/app.js の日本語の文字列を、数字と単位の組で比べる。
+2. 照合の「合格」「外れ」の地点数は、意味まで比べる（別の項目と偶然同じ数でも通さない）。記録の文書（CLAIM_FILES）も対象。
+3. 元の表や集計値を更新したのに、作り直していないファイルがないかを調べる。
+問題があれば場所を表示して終了コード1を返す。
 """
 import json
 import re
@@ -12,6 +14,11 @@ from html import unescape
 from pipeline.config import PUBLIC, ROOT
 
 FILES = ["README.md", "docs/index.html", "docs/cards.html", "docs/app.js"]
+CLAIM_FILES = [*FILES, "docs/data_sources.md", "docs/card_review.md"]
+# 照合の件数の書き方 → spot_check.json の項目。「8地点が合格」「合格 8地点」のどちらの順でもよい
+CLAIMS = [(r"(\d+地点)(?:\([^)]*\))?[がは]?合格", "walk_ok_points"), (r"合格[がは:]?\s*(\d+地点)", "walk_ok_points"),
+          (r"(\d+地点)(?:\([^)]*\))?[がは]?外れ", "walk_ng_points"), (r"外れ[たがは:]*\s*(\d+地点)", "walk_ng_points")]
+TRIAL_SHARE = ("trial_one_stop_pop_65plus", "pop_65plus")  # 停留所を1か所足したときに届く割合（整数%）= 前÷後
 DATA = ["facts", "summary", "spot_check", "sensitivity_walk"]
 UNITS = "ポイント|円|往復|メッシュ|ページ|施設|地点|地区|か所|時間|週間|km|人|分|便|%|歳|年|月|日|m|本|回|倍"
 TOKEN = re.compile(rf"(?<![A-Za-z0-9.,])(\d{{1,2}}:\d{{2}}|\d[\d,]*(?:\.\d+)?)\s*({UNITS})?(?:四方|前後)?")
@@ -98,8 +105,41 @@ def visible_text(name, s):
 def load_allowed():
     ok = set()
     for f in DATA:
-        ok |= allowed(json.loads((PUBLIC / f"{f}.json").read_text(encoding="utf-8")))
-    return ok
+        ok |= allowed(_json(f))
+    a, b = TRIAL_SHARE
+    return ok | {(f"{d[a] / d[b] * 100:.0f}", "%") for d in _json("facts")["districts"]}
+
+
+def _json(name):
+    return json.loads((PUBLIC / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def check_claims(name, text, spot):
+    """照合の合格・外れの件数が、spot_check.json と意味まで合っているか。"""
+    bad = []
+    for i, line in enumerate(unicodedata.normalize("NFKC", text).split("\n"), 1):
+        for rx, key in CLAIMS:
+            bad += [f"{name}:{i}: {x} … 照合の結果は {spot[key]}（{key}）" for x in re.findall(rx, line) if x != spot[key]]
+    return bad
+
+
+def stale():
+    """元の表や集計値より古いファイルの一覧。"""
+    import pandas as pd
+
+    from tools import make_cards, make_numbers, make_spot_check
+
+    def differs(path, text):
+        return not path.exists() or path.read_text(encoding="utf-8") != text
+
+    out, rows = [], make_numbers.build()
+    if _json("spot_check") != make_spot_check.summarize(pd.read_csv(make_spot_check.OUT)):
+        out.append("docs/data/spot_check.json が docs/spot_check.csv と合わない → python -m tools.make_spot_check")
+    if differs(make_cards.OUT, make_cards.render(*make_cards.load())):
+        out.append("docs/cards.html が古い → python -m tools.make_cards")
+    if differs(make_numbers.JSON_OUT, make_numbers.render_json(rows)) or differs(make_numbers.MD_OUT, make_numbers.render_md(rows)):
+        out.append("docs/deck_numbers.json か docs/numbers_map.md が古い → python -m tools.make_numbers")
+    return out
 
 
 def check(name, source, ok):
@@ -119,8 +159,11 @@ def check_text(name, text, ok):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ok = load_allowed()
-    bad = [b for f in FILES for b in check(f, (ROOT / f).read_text(encoding="utf-8"), ok)]
-    print("\n".join(bad) if bad else f"OK：{len(FILES)}ファイルの数字は、すべて docs/data/ の集計値にあります")
+    texts = {f: (ROOT / f).read_text(encoding="utf-8") for f in CLAIM_FILES}
+    bad = [b for f in FILES for b in check(f, texts[f], ok)]
+    bad += [b for f in CLAIM_FILES for b in check_claims(f, visible_text(f, texts[f]), _json("spot_check"))]
+    bad += stale()
+    print("\n".join(bad) if bad else f"OK：{len(FILES)}ファイルの数字は、すべて docs/data/ の集計値にあります。照合の件数と、作り直すファイルも最新です")
     sys.exit(bool(bad))
 
 
