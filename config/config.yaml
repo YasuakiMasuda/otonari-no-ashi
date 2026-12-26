@@ -50,9 +50,11 @@ medical:
     保健所: [保健所]
 
 access:
+  snap_step_m: 25              # 道の途中にも、この間隔以下で点を置いて紐づける
+  service_road_kmh: 20         # 構内道路などの車の速度（仮定）。その他の道はosmnxの既定
   low_confidence_snap_m: 400   # 重心から道路までの直線距離がこれを超えるメッシュに印を付ける
   time_bands_min: [10, 20, 30] # 〜10／10〜20／20〜30／30分超
 
 bus_service:
   stop_radius_m: 500           # 停留所からの直線距離
-  min_trips: [8, 30]           # 平日便数（両方向合計）の下限。30は国の基幹的公共交通路線の基準とされる値
+  min_trips: [8, 30]           # 平日便数（両方向合計）の下限

@@ -19,11 +19,11 @@ const band = (v) => BANDS.find((b) => v <= b.max);
 
 const LAYERS = {
   car: {
-    prop: "car_min_to_hospital", title: "車で、最寄りの病院・診療所まで",
-    head: (s) => `車なら、65歳以上の約${n(s.pop_65plus)}人のうち約${n(s.pop_65plus_by_band.car["0-10"])}人が、10分以内に病院・診療所へ着く計算です。`,
+    prop: "car_min_to_hospital", title: "車で、最寄りの病院・診療所まで（走行時間のみ）",
+    head: (s) => `車の走行時間だけなら、65歳以上の約${n(s.pop_65plus)}人のうち約${n(s.pop_65plus_by_band.car["0-10"])}人が、10分以内に病院・診療所へ着く計算です。`,
   },
   walk: {
-    prop: "walk_only_min_to_hospital", title: "徒歩のみ（バス利用を含まない）で、最寄りの病院・診療所まで",
+    prop: "walk_only_min_to_hospital", title: "徒歩のみ（バス利用を含まない）で、最寄りの病院・診療所まで（目安）",
     head: (s) => `徒歩のみでは、65歳以上の約${n(s.elderly_pop_over_threshold)}人（${pct(s.elderly_share_over_threshold)}）が、病院・診療所まで${s.threshold_min}分を超えます。`,
   },
   gap: {
@@ -32,7 +32,7 @@ const LAYERS = {
   },
   bus: {
     prop: "nearest_bus_stop_walk_min", title: "最寄りのバス停まで歩く時間",
-    head: (s) => `65歳以上の${pct(s.bus_coverage_straight_500m.any)}は、バス停から直線距離で500m以内に住んでいます。平日30便以上のバス停に限ると${pct(s.bus_coverage_straight_500m.trips_30plus)}です。`,
+    head: (s) => `65歳以上の${pct(s.bus_coverage_straight_500m.any)}は、バス停から直線距離で500m以内に住んでいます。平日30便以上（両方向合計）のバス停に限ると${pct(s.bus_coverage_straight_500m.trips_30plus)}です。`,
   },
 };
 
@@ -49,7 +49,7 @@ function meshPopup(p) {
   const box = document.createElement("div"), dl = document.createElement("dl");
   const row = (k, v) => dl.append(text("dt", k), text("dd", v));
   row("65歳以上", p.pop_65plus < 5 ? "5人未満" : `約${n(p.pop_65plus)}人`);
-  row("車で", p.car_min_to_hospital < 1 ? "1分未満" : `約${n(p.car_min_to_hospital)}分`);
+  row("車で（走行のみ）", p.car_min_to_hospital < 1 ? "1分未満" : `約${n(p.car_min_to_hospital)}分`);
   row("徒歩のみ", `約${n(p.walk_only_min_to_hospital)}分`);
   row("歩く距離", `約${(p.walk_only_dist_m / 1000).toFixed(1)}km`);
   row("時間の差", `約${n(p.gap_min)}分`);

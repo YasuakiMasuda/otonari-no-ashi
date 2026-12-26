@@ -31,7 +31,7 @@ def main():
 
     print("[2/4] 道路網・停留所・医療機関・人口")
     with ProcessPoolExecutor(2) as ex:
-        nets = {k: ex.submit(build_network, k, area, crs) for k in ("drive", "walk")}
+        nets = {k: ex.submit(build_network, k, area, crs, cfg["access"]["service_road_kmh"]) for k in ("drive", "walk")}
         stops, groups, gtfs_info = load_gtfs(cfg, paths["gtfs"], city)
         medical = load_medical(cfg, paths["medical"], city, area)
         pop = load_population(cfg, paths["population"])

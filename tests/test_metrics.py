@@ -46,12 +46,29 @@ def test_walk_is_not_shorter_than_straight_line(metrics, layer, cfg):
     med = m[m.used].to_crs(crs)
     c = metrics.to_crs(crs).centroid
     straight = c.apply(lambda p: med.distance(p).min())
-    # 施設は最寄りの交差点に紐づけるため、その分（最大でも約300m）だけ短くなりうる
-    assert (metrics.walk_only_dist_m - straight).min() > -300
+    # 施設側・重心側の紐づけ距離も加えるので、直線より短くはならない（道の途中の点の間隔ぶんの丸めだけ許す）
+    assert (metrics.walk_only_dist_m - straight).min() > -5
+
+
+def test_car_is_never_faster_than_a_fast_straight_drive(metrics, layer, cfg):
+    """車が、敷地の裏の道などへの誤った紐づけで極端に短くならない（時速120kmの直線を下限とする）。"""
+    crs = cfg["region"]["projected_crs"]
+    m = layer("medical")
+    med = m[m.used].to_crs(crs)
+    straight = metrics.to_crs(crs).centroid.apply(lambda p: med.distance(p).min())
+    drivable = straight - metrics.car_snap_dist_m - 200  # 200m: 施設側の紐づけ距離の上限
+    assert (metrics.car_min_to_hospital + 0.05 >= drivable / 2000).all()
+
+
+def test_known_hospital_behind_a_cliff(metrics):
+    """千葉芙蓉病院の西側。直線は約175mだが、間が斜面なので北東の入口まで回る。車0.1分は誤り。"""
+    r = metrics[metrics.mesh_id == "524070041"].iloc[0]
+    assert r.car_min_to_hospital > 1.5
+    assert 1000 < r.walk_only_dist_m < 1300
 
 
 def test_low_confidence_flag(metrics, cfg):
-    assert (metrics.low_confidence == (metrics.snap_dist_m > cfg["access"]["low_confidence_snap_m"])).all()
+    assert (metrics.low_confidence == (metrics[["snap_dist_m", "car_snap_dist_m"]].max(axis=1) > cfg["access"]["low_confidence_snap_m"])).all()
     assert metrics.low_confidence.any()
 
 
@@ -69,3 +86,10 @@ def test_bus_columns(metrics, summary):
     assert (metrics.bus_trips_per_weekday > 0).all()
     cov = summary["bus_coverage_straight_500m"]
     assert cov["any"] >= cov["trips_8plus"] >= cov["trips_30plus"] > 0
+
+
+def test_gap_basis_stays_valid(summary):
+    """徒歩だけに加えた紐づけ分が平均1分を超えたら、gap の基準を見直す。"""
+    assert summary["snap"]["walk_added_min"] <= 1
+    for k in ("mesh_walk", "mesh_car", "hospital_walk", "bus_stop_walk"):
+        assert summary["snap"][k]["median"] <= summary["snap"][k]["p90"] <= summary["snap"][k]["max"]
