@@ -1,0 +1,59 @@
+# おとなりの足 設定ファイル。地域を変えるときは region と sources を差し替える。
+region:
+  name: 千葉県君津市
+  city_code: "12225"
+  buffer_m: 5000          # 道路網・停留所・医療機関を市外まで含める幅
+  projected_crs: 6677     # 平面直角座標系 第IX系（千葉県）。距離計算に使う
+  feed_must_be_valid_until: "2027-02-21"
+
+walk_speed_m_per_min:
+  general: 80
+  elderly: 60
+threshold_min: 30         # 指標6の閾値（分）
+
+sources:
+  gtfs:
+    - id: community
+      name: 君津市コミュニティバス
+      file_glob: "feed_kimitsucity_Kimitsu_City_Community_Bus_*.zip"
+      url: https://api.gtfs-data.jp/v2/organizations/kimitsucity/feeds/Kimitsu_City_Community_Bus/files/feed.zip
+    - id: local
+      name: 君津市経由路線バス（日東交通）
+      file_glob: "feed_kimitsucity_Local_buses_via_Kimitsu_City_*.zip"
+      url: https://api.gtfs-data.jp/v2/organizations/kimitsucity/feeds/Local_buses_via_Kimitsu_City/files/feed.zip
+  population:
+    file: 500m_mesh_2024_12_GEOJSON.zip
+    url: https://nlftp.mlit.go.jp/ksj/gml/data/m500r6/m500r6-24/500m_mesh_2024_12_GEOJSON.zip
+    year: 2025            # 65歳以上の列は2025年推計から。2020年は総数のみ
+  medical:
+    file: P04-20_12_GML.zip
+    url: https://nlftp.mlit.go.jp/ksj/gml/data/P04/P04-20/P04-20_12_GML.zip
+  boundary:
+    file: N03-20250101_12_GML.zip
+    url: https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2025/N03-20250101_12_GML.zip
+
+gtfs:
+  merge_stops: true       # 同名かつ近接の停留所を1グループにまとめる（元の停留所も残す）
+  merge_distance_m: 50
+  representative_weekday: "2027-01-13"  # 水曜。年末年始・祝日を避け、両feedの有効期間内（テストで確認）
+
+medical:
+  classes: [1, 2]         # 1=病院 2=一般診療所（3=歯科は除く）
+  # 一般の外来で使えないとみられる施設を、名称のパターンで除く。除いた施設と理由は medical.geojson に残す。
+  # パターンは施設の性質で決めたもので、件数を他の統計に合わせる調整はしていない。
+  exclude_restricted: true
+  excluded_name_patterns:
+    自衛隊内: [自衛隊]
+    福祉施設内: [老人ホ, 障害者支援施設, 医務室, 山の手フラワーヒル診察室, サン・ラポール南房総診療所]
+    企業内: [日本製鉄, 荏原製作所, 東京機械製作所, 健康管理室]
+    健診中心: [君津健康センター]
+    保健所: [保健所]
+
+access:
+  low_confidence_snap_m: 400   # 重心から道路までの直線距離がこれを超えるメッシュに印を付ける
+  time_bands_min: [10, 20, 30] # 〜10／10〜20／20〜30／30分超
+  sensitivity_warn_min: 3      # 除外あり・なしの平均所要時間の差が、これを超えたら注意
+
+bus_service:
+  stop_radius_m: 500           # 停留所からの直線距離
+  min_trips: [8, 30]           # 平日便数（両方向合計）の下限。30は国の基幹的公共交通路線の基準とされる値
