@@ -3,11 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>おとなりの足</title>
+<title>おとなりの足｜君津市 病院への行きやすさ地図</title>
+<meta name="description" content="千葉県君津市で、車がある場合と高齢の歩行で、病院・診療所への行きやすさがどれだけ違うかを500mメッシュで示す地図です。">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
 </head>
-<body style="font:1.25rem/1.8 sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;color:#111">
-<h1>おとなりの足</h1>
-<p>君津市の「病院への行きやすさ」の地図を準備中です。</p>
-<p>返納を促すものではありません。</p>
+<body>
+<header>
+  <h1>おとなりの足</h1>
+  <p>君津市で、病院・診療所への行きやすさは、車がある場合と歩く場合でどれだけ違うか。約500m四方ごとに色分けしました。</p>
+  <p class="notice">この地図は、免許の返納を促すものではありません。返納後も出かけられる街を考えるための材料です。</p>
+</header>
+<main>
+  <fieldset id="layers">
+    <legend>地図に表示する内容</legend>
+    <label><input type="radio" name="layer" value="car"><span>車で病院まで</span></label>
+    <label><input type="radio" name="layer" value="walk" checked><span>徒歩のみで病院まで</span></label>
+    <label><input type="radio" name="layer" value="gap"><span>車と徒歩の差</span></label>
+    <label><input type="radio" name="layer" value="bus"><span>バス停までの徒歩と便数</span></label>
+  </fieldset>
+  <p id="headline" aria-live="polite">読み込んでいます…</p>
+  <div id="map" role="region" aria-label="君津市の地図。同じ内容の人数は、下の表でも確認できます。"></div>
+  <div id="legend"></div>
+  <p class="hint">色のついた四角を押すと、その場所の数字が出ます。</p>
+
+  <section>
+    <h2>所要時間ごとの65歳以上人口</h2>
+    <div class="scroll"><table id="bands"><caption>最寄りの病院・診療所まで。人口は<span id="basis"></span></caption></table></div>
+  </section>
+
+  <section>
+    <h2>バス停がない地区にも、移動手段はあります</h2>
+    <p>市の東側（小櫃・久留里・松丘・亀山）は、使ったバスデータに停留所がない地区です。交通手段がないという意味ではありません。</p>
+    <ul>
+      <li>予約制の市のデマンドタクシー「きみぴょん号」が、小櫃・上総地区で8:00〜18:00に運行しています。一人で乗り降りできる方が対象で、介助者が同乗する場合も利用できます（<a href="https://www.city.kimitsu.lg.jp/uploaded/attachment/48106.pdf">市の案内</a>）。</li>
+      <li>JR久留里線の久留里〜上総亀山間は、2027年4月1日に廃止予定です。市は3月25日から代わりの路線バスを始める予定です（<a href="https://tabiris.com/archives/kururisen-hisai/">報道</a>、2026年12月時点）。この地図は、代わりのバスが始まる前の状態です。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>数字の見方と限界</h2>
+    <ul>
+      <li>数字はすべて目安です。</li>
+      <li>「車で」は、信号・渋滞・駐車の時間を含みません。実際はこれより長くかかります。</li>
+      <li>「徒歩のみ」は、バスの利用を含みません。分速60mで、道路・歩道を歩いた場合の時間です。坂道と休憩は考えていません。</li>
+      <li>病院・診療所は2020年度のデータで、休止や閉院は反映していません。眼科など専門の診療所も含みます。老人ホーム内の医務室や企業内の診療所などは除きました。</li>
+      <li>バスの便数は、平日1日（<span id="day"></span>）に乗れる便の両方向合計です。</li>
+      <li>点線の四角は、中心から道路まで400m以上離れているため、特に誤差が大きい場所です。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>出典</h2>
+    <ul>
+      <li>「国土数値情報（500mメッシュ別将来推計人口データ（R6国政局推計）、医療機関データ、行政区域データ）」（国土交通省）を加工して作成</li>
+      <li>GTFSデータ（君津市・日東交通）</li>
+      <li>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（道路網）</li>
+      <li><a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>（背景地図）</li>
+    </ul>
+    <p><a href="https://github.com/YasuakiMasuda/otonari-no-ashi">プログラムと計算方法（GitHub）</a></p>
+  </section>
+</main>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

@@ -5,6 +5,7 @@ import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
+from . import access
 from .area import load_area
 from .config import INTERIM, load_config
 from .fetch import fetch_all
@@ -24,11 +25,11 @@ def main():
     INTERIM.mkdir(parents=True, exist_ok=True)
     crs = cfg["region"]["projected_crs"]
 
-    print("[1/3] 生データ")
+    print("[1/4] 生データ")
     paths = fetch_all(cfg)
     city, area = load_area(cfg, paths["boundary"])
 
-    print("[2/3] 道路網・停留所・医療機関・人口")
+    print("[2/4] 道路網・停留所・医療機関・人口")
     with ProcessPoolExecutor(2) as ex:
         nets = {k: ex.submit(build_network, k, area, crs) for k in ("drive", "walk")}
         stops, groups, gtfs_info = load_gtfs(cfg, paths["gtfs"], city)
@@ -41,7 +42,7 @@ def main():
         if f["end"] < limit:
             print(f"  警告: GTFS {f['id']} の有効期限 {f['end']} が {limit} より前です。新しい版に差し替えてください")
 
-    print("[3/3] 保存")
+    print("[3/4] 保存")
     _save(stops, "stops")
     _save(groups, "stop_groups")
     _save(medical, "medical")
@@ -75,6 +76,9 @@ def main():
     text = json.dumps(manifest, ensure_ascii=False, indent=2)
     (INTERIM / "manifest.json").write_text(text, encoding="utf-8")
     print(text)
+
+    print("[4/4] 所要時間と集計")
+    access.main()
 
 
 if __name__ == "__main__":

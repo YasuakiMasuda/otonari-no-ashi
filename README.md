@@ -4,13 +4,34 @@
 
 返納を促すものではありません。
 
+公開ページ：https://yasuakimasuda.github.io/otonari-no-ashi/
+
+## 結果（65歳以上人口、2025年推計（2020年国勢調査ベース））
+| 最寄りの病院・診療所まで | 車で | 徒歩のみ（バス利用を含まない） |
+|---|---|---|
+| 10分まで | 27,092人 | 11,729人 |
+| 20分まで | 336人 | 7,417人 |
+| 30分まで | 0人 | 2,620人 |
+| 30分を超える | 0人 | 5,663人 |
+
+全体の集計値は [docs/data/summary.json](docs/data/summary.json) にある。
+
+## 計算方法
+- 500mメッシュの重心から最寄りの病院・一般診療所まで、OpenStreetMapの道路・歩道をたどった最短経路を使う。
+- 徒歩のみ：高齢の歩行として分速60m（`config/config.yaml` で変更可）。重心から道路までの直線距離も加える。
+- 車で：osmnxの既定速度による走行時間。信号、渋滞、駐車、重心から道路までの移動は含まない。実際より短く出る。
+- 施設は最寄りの交差点に紐づけるため、施設の前の短い移動は含まない。
+- バス停：平日1日に乗れる便がある停留所のうち、歩いて最も近いもの。便数は両方向合計。
+
 ## 再現手順
 ```
 conda env create -f environment.yml
 conda activate otonari-no-ashi
-python -m pipeline.run         # データ取得と前処理（初回は数分）
+python -m pipeline.run         # データ取得から集計まで（初回は数分）
 python -m pytest               # 受入テスト
 python -m tools.plot_stops     # 停留所の確認図
+python -m tools.make_spot_check  # 地図アプリと照合する10地点の表
+python -m http.server -d docs  # 画面を手元で確認
 ```
 生データは `data/raw/`、前処理の結果は `data/interim/` に保存する（どちらもコミットしない）。
 

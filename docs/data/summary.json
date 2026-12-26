@@ -1,0 +1,73 @@
+{
+  "region": "千葉県君津市",
+  "population_basis": "2025年推計（2020年国勢調査ベース）",
+  "representative_weekday": "2027-01-13",
+  "meshes": 516,
+  "pop_65plus": 27428,
+  "walk_speed_m_per_min": 60,
+  "threshold_min": 30,
+  "elderly_pop_over_threshold": 5663,
+  "elderly_share_over_threshold": 0.206,
+  "pop_65plus_by_band": {
+    "car": {
+      "0-10": 27092,
+      "10-20": 336,
+      "20-30": 0,
+      "30+": 0
+    },
+    "walk_only": {
+      "0-10": 11729,
+      "10-20": 7417,
+      "20-30": 2620,
+      "30+": 5663
+    }
+  },
+  "weighted_mean_min": {
+    "car": 1.9,
+    "walk_only": 20.5,
+    "gap": 18.6
+  },
+  "mesh_quantiles_min": {
+    "car": {
+      "min": 0.0,
+      "p25": 1.9,
+      "median": 3.5,
+      "p75": 5.5,
+      "max": 15.4
+    },
+    "walk_only": {
+      "min": 0.8,
+      "p25": 20.8,
+      "median": 38.3,
+      "p75": 60.7,
+      "max": 165.6
+    },
+    "gap": {
+      "min": 0.8,
+      "p25": 19.1,
+      "median": 34.7,
+      "p75": 54.5,
+      "max": 150.2
+    }
+  },
+  "low_confidence": {
+    "meshes": 20,
+    "pop_65plus": 140
+  },
+  "bus_coverage_straight_500m": {
+    "any": 0.737,
+    "trips_8plus": 0.736,
+    "trips_30plus": 0.447
+  },
+  "sensitivity_medical_exclusion": {
+    "note": "65歳以上人口で重み付けした平均所要時間（分）。除外あり＝公開している値",
+    "car": {
+      "excluded": 1.9,
+      "not_excluded": 1.7
+    },
+    "walk_only": {
+      "excluded": 20.5,
+      "not_excluded": 18.4
+    }
+  }
+}

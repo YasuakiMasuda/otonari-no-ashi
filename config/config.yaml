@@ -52,7 +52,6 @@ medical:
 access:
   low_confidence_snap_m: 400   # 重心から道路までの直線距離がこれを超えるメッシュに印を付ける
   time_bands_min: [10, 20, 30] # 〜10／10〜20／20〜30／30分超
-  sensitivity_warn_min: 3      # 除外あり・なしの平均所要時間の差が、これを超えたら注意
 
 bus_service:
   stop_radius_m: 500           # 停留所からの直線距離
