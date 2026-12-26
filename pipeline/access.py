@@ -120,7 +120,7 @@ def compute(cfg):
         "internal_medicine_only": case(used[is_internal_medicine(used["departments"])]),
     }
     out = out.to_crs(4326)
-    facts, out["district"] = build_facts(cfg, out)
+    facts, out["district"] = build_facts(cfg, out, walk.stop_candidates())
     return out, summary, facts
 
 
@@ -151,6 +151,8 @@ def summarize(cfg, out, stops, center):
             for k, c in cols.items() if k != "gap"
         },
         "weighted_mean_min": {k: round(weighted_mean(out[c], pop), 1) for k, c in cols.items()},
+        # 平均どうしの引き算。gap（各メッシュの差の平均）とは丸めで0.1分ずれることがある
+        "walk_mean_minus_car_mean_min": round(round(weighted_mean(out[cols["walk_only"]], pop), 1) - round(weighted_mean(out[cols["car"]], pop), 1), 1),
         "mesh_quantiles_min": {
             k: {q: round(float(out[c].quantile(p)), 1) for q, p in (("min", 0), ("p25", .25), ("median", .5), ("p75", .75), ("max", 1))}
             for k, c in cols.items()

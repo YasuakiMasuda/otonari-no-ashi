@@ -27,6 +27,7 @@
     "walk_only": 20.6,
     "gap": 18.6
   },
+  "walk_mean_minus_car_mean_min": 18.7,
   "mesh_quantiles_min": {
     "car": {
       "min": 0.1,

@@ -26,6 +26,30 @@
       "walk_only_max_min": 97.7,
       "bus_stop_walk_mean_min": 125.8,
       "bus_stop_walk_nearest_min": 69.9,
+      "bus_stop_walk_nearest_about_min": 70,
+      "trial_one_stop_pop_65plus": 136,
+      "bus_stop_straight_nearest_km": 2.3,
+      "city_areas": {
+        "上総": {
+          "meshes": 61,
+          "pop_65plus": 1053
+        },
+        "小櫃": {
+          "meshes": 35,
+          "pop_65plus": 736
+        },
+        "小糸": {
+          "meshes": 2,
+          "pop_65plus": 7
+        }
+      },
+      "outside_demand_taxi_area": {
+        "meshes": 2,
+        "pop_65plus": 7
+      },
+      "welfare_facilities": [
+        "特別養護老人ホーム あんしん君津診療所"
+      ],
       "main_bus_stop": "辻森",
       "main_bus_stop_trips": 26,
       "trips_lowest": 5,
@@ -51,6 +75,26 @@
       "walk_only_max_min": 80.5,
       "bus_stop_walk_mean_min": 28.8,
       "bus_stop_walk_nearest_min": 11.9,
+      "bus_stop_walk_nearest_about_min": 12,
+      "trial_one_stop_pop_65plus": 114,
+      "bus_stop_straight_nearest_km": 0.5,
+      "city_areas": {
+        "君津": {
+          "meshes": 18,
+          "pop_65plus": 250
+        },
+        "小糸": {
+          "meshes": 14,
+          "pop_65plus": 248
+        }
+      },
+      "outside_demand_taxi_area": {
+        "meshes": 32,
+        "pop_65plus": 499
+      },
+      "welfare_facilities": [
+        "特別養護老人ホーム やすらぎの里・尾車　医務室"
+      ],
       "main_bus_stop": "周南公民館入口",
       "main_bus_stop_trips": 36,
       "trips_lowest": 7,
@@ -76,6 +120,24 @@
       "walk_only_max_min": 67.5,
       "bus_stop_walk_mean_min": 169.1,
       "bus_stop_walk_nearest_min": 138.0,
+      "bus_stop_walk_nearest_about_min": 138,
+      "trial_one_stop_pop_65plus": 111,
+      "bus_stop_straight_nearest_km": 5.9,
+      "city_areas": {
+        "上総": {
+          "meshes": 10,
+          "pop_65plus": 156
+        },
+        "小櫃": {
+          "meshes": 8,
+          "pop_65plus": 202
+        }
+      },
+      "outside_demand_taxi_area": {
+        "meshes": 0,
+        "pop_65plus": 0
+      },
+      "welfare_facilities": [],
       "main_bus_stop": "長石大橋",
       "main_bus_stop_trips": 10,
       "trips_lowest": 10,
@@ -101,6 +163,20 @@
       "walk_only_max_min": 88.3,
       "bus_stop_walk_mean_min": 18.1,
       "bus_stop_walk_nearest_min": 11.7,
+      "bus_stop_walk_nearest_about_min": 12,
+      "trial_one_stop_pop_65plus": 98,
+      "bus_stop_straight_nearest_km": 0.5,
+      "city_areas": {
+        "小糸": {
+          "meshes": 26,
+          "pop_65plus": 303
+        }
+      },
+      "outside_demand_taxi_area": {
+        "meshes": 26,
+        "pop_65plus": 303
+      },
+      "welfare_facilities": [],
       "main_bus_stop": "小糸小入口",
       "main_bus_stop_trips": 10,
       "trips_lowest": 10,
@@ -112,6 +188,8 @@
   "method": {
     "mesh": "500m",
     "walk_speed": "分速60m",
+    "walk_speed_general": "80m",
+    "trial": "1か所",
     "threshold": "30分",
     "bands": [
       "0分",
@@ -181,20 +259,33 @@
       "page": 75,
       "url": "https://www.city.kimitsu.lg.jp/uploaded/attachment/46931.pdf"
     },
-    "replacement_bus": {
-      "text": "JR久留里線の久留里〜上総亀山間は2027年4月1日に廃止予定。市は2027年3月25日から、代わりの路線バスを始める予定（報道による。2026年12月時点）。",
-      "source": "タビリスの報道（2026年10月23日）",
-      "url": "https://tabiris.com/archives/kururisen-hisai/"
-    },
     "replacement_plan": {
-      "text": "代わりのバス（仮称：久留里・松丘・亀山線）は、運行計画の案では、亀山のやすらぎ館と久留里駅などを結び、1日13往復。病院やスーパーへの行き来も考えた経路としている。その後の会議で停留所の一部が見直されており、最新の停留所と時刻は市に確認が必要。",
-      "source": "君津市「JR久留里線の代替交通について」（案の段階の資料）",
+      "text": "JR久留里線の久留里〜上総亀山間に代わるバス（仮称：久留里・松丘・亀山線）は、2027年3月導入予定（計画）。市の運行計画の案では、亀山のやすらぎ館と久留里駅などを結び、1日13往復。病院やスーパーへの行き来も考えた経路としている。最新の停留所と時刻は市に確認が必要。",
+      "source": "君津市「JR久留里線の代替交通について」（2025年6月、運行計画の案）",
+      "page": 1,
       "url": "https://www.city.kimitsu.lg.jp/uploaded/attachment/56236.pdf"
     },
+    "replacement_update": {
+      "text": "2025年12月の市の会議では、始発の時刻を遅くすること、久留里駅前通りのバス停を設けないこと、亀山やすらぎ館〜名殿の区間で日中に限りフリー乗降を行うことが報告された。",
+      "source": "令和7年度第3回君津市地域公共交通会議 資料1",
+      "page": "1・2",
+      "url": "https://www.city.kimitsu.lg.jp/uploaded/attachment/57993.pdf"
+    },
+    "replacement_dates": {
+      "text": "補足：報道では、代わりのバスは2027年3月25日に始まり、久留里〜上総亀山間の鉄道は2027年4月1日に廃止される予定（2026年12月時点）。",
+      "source": "タビリス（2026年10月23日）",
+      "url": "https://tabiris.com/archives/kururisen-hisai/"
+    },
     "resident_requests": {
-      "text": "2025年7月と8月の住民説明会では、久留里駅から向郷方面への延伸や、向郷・山滝野・大坂などを通る経路の追加を求める意見が出た。",
+      "text": "2025年7月と8月の住民説明会では、久留里駅から向郷方面への延伸や、向郷・山滝野・大坂などを通る経路の追加を求める意見が出ていた。",
       "source": "君津市「住民説明会の開催結果について」",
+      "page": 1,
       "url": "https://www.city.kimitsu.lg.jp/uploaded/attachment/56159.pdf"
+    },
+    "city_areas": {
+      "text": "市の5地区（君津・小糸・清和・小櫃・上総）は、1965年の行政区域データにある合併前の町村（君津町・小糸町・清和村・小櫃村・上総町）の範囲とし、メッシュの重心がどこに入るかで判定した。5町村を合わせた範囲は、いまの市域とほぼ一致する。市が示す地区の境界と細部が違う可能性がある。",
+      "source": "国土数値情報 行政区域データ（1965年）",
+      "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html"
     },
     "hard_to_use_areas": {
       "text": "市の計画も、君津・小糸・清和地区に、公共交通が利用しづらい地域があるとしている。",

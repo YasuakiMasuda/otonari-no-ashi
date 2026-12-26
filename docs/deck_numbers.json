@@ -1,0 +1,897 @@
+{
+  "note": "説明資料で使う数字。display をそのまま写す。docs/data/ から機械的に作成",
+  "numbers": [
+    {
+      "label": "65歳以上人口（市全体）",
+      "value": 27428,
+      "unit": "人",
+      "display": "27,428人",
+      "rounding": "整数",
+      "source": "docs/data/summary.json: pop_65plus",
+      "same_text_found_in": []
+    },
+    {
+      "label": "計算したメッシュ",
+      "value": 516,
+      "unit": "メッシュ",
+      "display": "516メッシュ",
+      "rounding": "整数",
+      "source": "docs/data/summary.json: meshes",
+      "same_text_found_in": []
+    },
+    {
+      "label": "徒歩のみ30分超の65歳以上人口",
+      "value": 5706,
+      "unit": "人",
+      "display": "5,706人",
+      "rounding": "整数",
+      "source": "docs/data/summary.json: elderly_pop_over_threshold",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "徒歩のみ30分超の割合",
+      "value": 0.208,
+      "unit": "%",
+      "display": "20.8%",
+      "rounding": "%の小数第1位（元の値は小数第3位まで）",
+      "source": "docs/data/summary.json: elderly_share_over_threshold",
+      "same_text_found_in": []
+    },
+    {
+      "label": "平均 車で",
+      "value": 1.9,
+      "unit": "分",
+      "display": "1.9分",
+      "rounding": "小数第1位",
+      "source": "docs/data/summary.json: weighted_mean_min > car",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "平均 徒歩のみ",
+      "value": 20.6,
+      "unit": "分",
+      "display": "20.6分",
+      "rounding": "小数第1位",
+      "source": "docs/data/summary.json: weighted_mean_min > walk_only",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "平均 差（徒歩のみ−車）",
+      "value": 18.6,
+      "unit": "分",
+      "display": "18.6分",
+      "rounding": "小数第1位",
+      "source": "docs/data/summary.json: weighted_mean_min > gap",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "平均どうしの引き算（徒歩のみ−車）",
+      "value": 18.7,
+      "unit": "分",
+      "display": "18.7分",
+      "rounding": "小数第1位",
+      "source": "docs/data/summary.json: walk_mean_minus_car_mean_min",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "車で 10分まで",
+      "value": 27004,
+      "unit": "人",
+      "display": "27,004人",
+      "rounding": "整数",
+      "source": "docs/data/summary.json: pop_65plus_by_band > car > 0-10",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "車で 10分超〜20分",
+      "value": 424,
+      "unit": "人",
+      "display": "424人",
+      "rounding": "整数",
+      "source": "docs/data/summary.json: pop_65plus_by_band > car > 10-20",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "車で 20分超〜30分",
+      "value": 0,
+      "unit": "人",
+      "display": "0人",
+      "rounding": "整数",
+      "source": "docs/data/summary.json: pop_65plus_by_band > car > 20-30",
+      "same_text_found_in": [
+        "README.md",
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "車で 30分超",
+      "value": 0,
+      "unit": "人",
+      "display": "0人",
+      "rounding": "整数",
+      "source": "docs/data/summary.json: pop_65plus_by_band > car > 30+",
+      "same_text_found_in": [
+        "README.md",
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "徒歩のみ 10分まで",
+      "value": 11577,
+      "unit": "人",
+      "display": "11,577人",
+      "rounding": "整数",
+      "source": "docs/data/summary.json: pop_65plus_by_band > walk_only > 0-10",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "徒歩のみ 10分超〜20分",
+      "value": 7374,
+      "unit": "人",
+      "display": "7,374人",
+      "rounding": "整数",
+      "source": "docs/data/summary.json: pop_65plus_by_band > walk_only > 10-20",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "徒歩のみ 20分超〜30分",
+      "value": 2771,
+      "unit": "人",
+      "display": "2,771人",
+      "rounding": "整数",
+      "source": "docs/data/summary.json: pop_65plus_by_band > walk_only > 20-30",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "徒歩のみ 30分超",
+      "value": 5706,
+      "unit": "人",
+      "display": "5,706人",
+      "rounding": "整数",
+      "source": "docs/data/summary.json: pop_65plus_by_band > walk_only > 30+",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "バス停から直線500m以内（全停留所）",
+      "value": 0.737,
+      "unit": "%",
+      "display": "73.7%",
+      "rounding": "%の小数第1位（元の値は小数第3位まで）",
+      "source": "docs/data/summary.json: bus_coverage_straight_500m > any",
+      "same_text_found_in": []
+    },
+    {
+      "label": "同（平日8便以上、両方向合計）",
+      "value": 0.736,
+      "unit": "%",
+      "display": "73.6%",
+      "rounding": "%の小数第1位（元の値は小数第3位まで）",
+      "source": "docs/data/summary.json: bus_coverage_straight_500m > trips_8plus",
+      "same_text_found_in": []
+    },
+    {
+      "label": "同（平日30便以上、両方向合計）",
+      "value": 0.447,
+      "unit": "%",
+      "display": "44.7%",
+      "rounding": "%の小数第1位（元の値は小数第3位まで）",
+      "source": "docs/data/summary.json: bus_coverage_straight_500m > trips_30plus",
+      "same_text_found_in": []
+    },
+    {
+      "label": "使った医療機関（市内）",
+      "value": 43,
+      "unit": "施設",
+      "display": "43施設",
+      "rounding": "整数",
+      "source": "docs/data/summary.json: sensitivity_medical > published > facilities_in_city",
+      "same_text_found_in": []
+    },
+    {
+      "label": "徒歩に加えた紐づけ分の平均",
+      "value": 0.97,
+      "unit": "分",
+      "display": "0.97分",
+      "rounding": "小数第2位",
+      "source": "docs/data/summary.json: snap > walk_added_min",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "行きにくさが重なる65歳以上人口（市全体）",
+      "value": 3979,
+      "unit": "人",
+      "display": "3,979人",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: all_districts > pop_65plus",
+      "same_text_found_in": [
+        "README.md",
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "同じく割合",
+      "value": 0.145,
+      "unit": "%",
+      "display": "14.5%",
+      "rounding": "%の小数第1位（元の値は小数第3位まで）",
+      "source": "docs/data/facts.json: all_districts > share_of_city_65plus",
+      "same_text_found_in": [
+        "README.md",
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "カードの4地区の合計",
+      "value": 2956,
+      "unit": "人",
+      "display": "2,956人",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: all_districts > cards_pop_65plus",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区A 名前",
+      "value": "向郷付近",
+      "unit": "",
+      "display": "向郷付近",
+      "rounding": "なし",
+      "source": "docs/data/facts.json: districts > 0 > name",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区A 65歳以上人口",
+      "value": 1795,
+      "unit": "人",
+      "display": "1,795人",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: districts > 0 > pop_65plus",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区A 市全体に占める割合",
+      "value": 0.065,
+      "unit": "%",
+      "display": "6.5%",
+      "rounding": "%の小数第1位（元の値は小数第3位まで）",
+      "source": "docs/data/facts.json: districts > 0 > share_of_city_65plus",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区A 徒歩のみの平均",
+      "value": 43.0,
+      "unit": "分",
+      "display": "43.0分",
+      "rounding": "小数第1位",
+      "source": "docs/data/facts.json: districts > 0 > walk_only_mean_min",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区A 車の平均",
+      "value": 4.1,
+      "unit": "分",
+      "display": "4.1分",
+      "rounding": "小数第1位",
+      "source": "docs/data/facts.json: districts > 0 > car_mean_min",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区A 最寄りのバス停まで徒歩の平均",
+      "value": 125.8,
+      "unit": "分",
+      "display": "125.8分",
+      "rounding": "小数第1位",
+      "source": "docs/data/facts.json: districts > 0 > bus_stop_walk_mean_min",
+      "same_text_found_in": []
+    },
+    {
+      "label": "地区A 最寄りの停留所まで直線（いちばん近い場所）",
+      "value": 2.3,
+      "unit": "km",
+      "display": "2.3km",
+      "rounding": "小数第1位",
+      "source": "docs/data/facts.json: districts > 0 > bus_stop_straight_nearest_km",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区A 平日の便数の最小（両方向合計）",
+      "value": 5,
+      "unit": "便",
+      "display": "5便",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: districts > 0 > trips_lowest",
+      "same_text_found_in": []
+    },
+    {
+      "label": "地区A 平日の便数の最大（両方向合計）",
+      "value": 26,
+      "unit": "便",
+      "display": "26便",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: districts > 0 > trips_highest",
+      "same_text_found_in": []
+    },
+    {
+      "label": "地区A 試算：停留所を1か所足したとき500m圏に入る65歳以上人口の最大",
+      "value": 136,
+      "unit": "人",
+      "display": "136人",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: districts > 0 > trial_one_stop_pop_65plus",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区B 名前",
+      "value": "尾車付近",
+      "unit": "",
+      "display": "尾車付近",
+      "rounding": "なし",
+      "source": "docs/data/facts.json: districts > 1 > name",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区B 65歳以上人口",
+      "value": 499,
+      "unit": "人",
+      "display": "499人",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: districts > 1 > pop_65plus",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区B 市全体に占める割合",
+      "value": 0.018,
+      "unit": "%",
+      "display": "1.8%",
+      "rounding": "%の小数第1位（元の値は小数第3位まで）",
+      "source": "docs/data/facts.json: districts > 1 > share_of_city_65plus",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区B 徒歩のみの平均",
+      "value": 50.4,
+      "unit": "分",
+      "display": "50.4分",
+      "rounding": "小数第1位",
+      "source": "docs/data/facts.json: districts > 1 > walk_only_mean_min",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区B 車の平均",
+      "value": 4.9,
+      "unit": "分",
+      "display": "4.9分",
+      "rounding": "小数第1位",
+      "source": "docs/data/facts.json: districts > 1 > car_mean_min",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区B 最寄りのバス停まで徒歩の平均",
+      "value": 28.8,
+      "unit": "分",
+      "display": "28.8分",
+      "rounding": "小数第1位",
+      "source": "docs/data/facts.json: districts > 1 > bus_stop_walk_mean_min",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区B 最寄りの停留所まで直線（いちばん近い場所）",
+      "value": 0.5,
+      "unit": "km",
+      "display": "0.5km",
+      "rounding": "小数第1位",
+      "source": "docs/data/facts.json: districts > 1 > bus_stop_straight_nearest_km",
+      "same_text_found_in": []
+    },
+    {
+      "label": "地区B 平日の便数の最小（両方向合計）",
+      "value": 7,
+      "unit": "便",
+      "display": "7便",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: districts > 1 > trips_lowest",
+      "same_text_found_in": [
+        "docs/app.js"
+      ]
+    },
+    {
+      "label": "地区B 平日の便数の最大（両方向合計）",
+      "value": 36,
+      "unit": "便",
+      "display": "36便",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: districts > 1 > trips_highest",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区B 試算：停留所を1か所足したとき500m圏に入る65歳以上人口の最大",
+      "value": 114,
+      "unit": "人",
+      "display": "114人",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: districts > 1 > trial_one_stop_pop_65plus",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区C 名前",
+      "value": "吉野付近",
+      "unit": "",
+      "display": "吉野付近",
+      "rounding": "なし",
+      "source": "docs/data/facts.json: districts > 2 > name",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区C 65歳以上人口",
+      "value": 359,
+      "unit": "人",
+      "display": "359人",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: districts > 2 > pop_65plus",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区C 市全体に占める割合",
+      "value": 0.013,
+      "unit": "%",
+      "display": "1.3%",
+      "rounding": "%の小数第1位（元の値は小数第3位まで）",
+      "source": "docs/data/facts.json: districts > 2 > share_of_city_65plus",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区C 徒歩のみの平均",
+      "value": 47.5,
+      "unit": "分",
+      "display": "47.5分",
+      "rounding": "小数第1位",
+      "source": "docs/data/facts.json: districts > 2 > walk_only_mean_min",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区C 車の平均",
+      "value": 4.7,
+      "unit": "分",
+      "display": "4.7分",
+      "rounding": "小数第1位",
+      "source": "docs/data/facts.json: districts > 2 > car_mean_min",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区C 最寄りのバス停まで徒歩の平均",
+      "value": 169.1,
+      "unit": "分",
+      "display": "169.1分",
+      "rounding": "小数第1位",
+      "source": "docs/data/facts.json: districts > 2 > bus_stop_walk_mean_min",
+      "same_text_found_in": []
+    },
+    {
+      "label": "地区C 最寄りの停留所まで直線（いちばん近い場所）",
+      "value": 5.9,
+      "unit": "km",
+      "display": "5.9km",
+      "rounding": "小数第1位",
+      "source": "docs/data/facts.json: districts > 2 > bus_stop_straight_nearest_km",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区C 平日の便数の最小（両方向合計）",
+      "value": 10,
+      "unit": "便",
+      "display": "10便",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: districts > 2 > trips_lowest",
+      "same_text_found_in": []
+    },
+    {
+      "label": "地区C 平日の便数の最大（両方向合計）",
+      "value": 10,
+      "unit": "便",
+      "display": "10便",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: districts > 2 > trips_highest",
+      "same_text_found_in": []
+    },
+    {
+      "label": "地区C 試算：停留所を1か所足したとき500m圏に入る65歳以上人口の最大",
+      "value": 111,
+      "unit": "人",
+      "display": "111人",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: districts > 2 > trial_one_stop_pop_65plus",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区D 名前",
+      "value": "大井戸付近",
+      "unit": "",
+      "display": "大井戸付近",
+      "rounding": "なし",
+      "source": "docs/data/facts.json: districts > 3 > name",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区D 65歳以上人口",
+      "value": 303,
+      "unit": "人",
+      "display": "303人",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: districts > 3 > pop_65plus",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区D 市全体に占める割合",
+      "value": 0.011,
+      "unit": "%",
+      "display": "1.1%",
+      "rounding": "%の小数第1位（元の値は小数第3位まで）",
+      "source": "docs/data/facts.json: districts > 3 > share_of_city_65plus",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区D 徒歩のみの平均",
+      "value": 60.8,
+      "unit": "分",
+      "display": "60.8分",
+      "rounding": "小数第1位",
+      "source": "docs/data/facts.json: districts > 3 > walk_only_mean_min",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区D 車の平均",
+      "value": 5.4,
+      "unit": "分",
+      "display": "5.4分",
+      "rounding": "小数第1位",
+      "source": "docs/data/facts.json: districts > 3 > car_mean_min",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区D 最寄りのバス停まで徒歩の平均",
+      "value": 18.1,
+      "unit": "分",
+      "display": "18.1分",
+      "rounding": "小数第1位",
+      "source": "docs/data/facts.json: districts > 3 > bus_stop_walk_mean_min",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区D 最寄りの停留所まで直線（いちばん近い場所）",
+      "value": 0.5,
+      "unit": "km",
+      "display": "0.5km",
+      "rounding": "小数第1位",
+      "source": "docs/data/facts.json: districts > 3 > bus_stop_straight_nearest_km",
+      "same_text_found_in": []
+    },
+    {
+      "label": "地区D 平日の便数の最小（両方向合計）",
+      "value": 10,
+      "unit": "便",
+      "display": "10便",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: districts > 3 > trips_lowest",
+      "same_text_found_in": []
+    },
+    {
+      "label": "地区D 平日の便数の最大（両方向合計）",
+      "value": 37,
+      "unit": "便",
+      "display": "37便",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: districts > 3 > trips_highest",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "地区D 試算：停留所を1か所足したとき500m圏に入る65歳以上人口の最大",
+      "value": 98,
+      "unit": "人",
+      "display": "98人",
+      "rounding": "整数",
+      "source": "docs/data/facts.json: districts > 3 > trial_one_stop_pop_65plus",
+      "same_text_found_in": [
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "照合 地点の数",
+      "value": "10地点",
+      "unit": "",
+      "display": "10地点",
+      "rounding": "なし",
+      "source": "docs/data/spot_check.json: points",
+      "same_text_found_in": [
+        "README.md",
+        "docs/index.html",
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "照合 徒歩が合格した地点",
+      "value": "7地点",
+      "unit": "",
+      "display": "7地点",
+      "rounding": "なし",
+      "source": "docs/data/spot_check.json: walk_ok_points",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "照合 徒歩が外れた地点",
+      "value": "3地点",
+      "unit": "",
+      "display": "3地点",
+      "rounding": "なし",
+      "source": "docs/data/spot_check.json: walk_ng_points",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "照合 車：地図アプリのほうが長い地点",
+      "value": "9地点",
+      "unit": "",
+      "display": "9地点",
+      "rounding": "なし",
+      "source": "docs/data/spot_check.json: car_map_longer_points",
+      "same_text_found_in": [
+        "README.md",
+        "docs/index.html",
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "照合 車：長い分の最小",
+      "value": 0.4,
+      "unit": "分",
+      "display": "0.4分",
+      "rounding": "小数第1位",
+      "source": "docs/data/spot_check.json: car_map_longer_least_min",
+      "same_text_found_in": []
+    },
+    {
+      "label": "照合 車：長い分の最大",
+      "value": 3.4,
+      "unit": "分",
+      "display": "3.4分",
+      "rounding": "小数第1位",
+      "source": "docs/data/spot_check.json: car_map_longer_most_min",
+      "same_text_found_in": [
+        "README.md",
+        "docs/index.html",
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "照合 車：地図アプリのほうが短い地点",
+      "value": "1地点",
+      "unit": "",
+      "display": "1地点",
+      "rounding": "なし",
+      "source": "docs/data/spot_check.json: car_map_shorter_points",
+      "same_text_found_in": [
+        "README.md",
+        "docs/index.html",
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "照合 車：短い分の最大",
+      "value": 2.1,
+      "unit": "分",
+      "display": "2.1分",
+      "rounding": "小数第1位",
+      "source": "docs/data/spot_check.json: car_map_shorter_most_min",
+      "same_text_found_in": [
+        "README.md",
+        "docs/index.html",
+        "docs/cards.html"
+      ]
+    },
+    {
+      "label": "感度確認（除外なし（比較用））30分超の65歳以上人口",
+      "value": 5693,
+      "unit": "人",
+      "display": "5,693人",
+      "rounding": "整数",
+      "source": "docs/data/sensitivity_walk.json: 除外なし（比較用） > elderly_pop_over_threshold",
+      "same_text_found_in": []
+    },
+    {
+      "label": "感度確認（除外なし（比較用））割合",
+      "value": 0.208,
+      "unit": "%",
+      "display": "20.8%",
+      "rounding": "%の小数第1位（元の値は小数第3位まで）",
+      "source": "docs/data/sensitivity_walk.json: 除外なし（比較用） > share_over_threshold",
+      "same_text_found_in": []
+    },
+    {
+      "label": "感度確認（除外なし（比較用））徒歩のみの平均",
+      "value": 20.6,
+      "unit": "分",
+      "display": "20.6分",
+      "rounding": "小数第1位",
+      "source": "docs/data/sensitivity_walk.json: 除外なし（比較用） > walk_only_mean_min",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "感度確認（農道・林道（track）を除く）30分超の65歳以上人口",
+      "value": 5755,
+      "unit": "人",
+      "display": "5,755人",
+      "rounding": "整数",
+      "source": "docs/data/sensitivity_walk.json: 農道・林道（track）を除く > elderly_pop_over_threshold",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "感度確認（農道・林道（track）を除く）割合",
+      "value": 0.21,
+      "unit": "%",
+      "display": "21.0%",
+      "rounding": "%の小数第1位（元の値は小数第3位まで）",
+      "source": "docs/data/sensitivity_walk.json: 農道・林道（track）を除く > share_over_threshold",
+      "same_text_found_in": []
+    },
+    {
+      "label": "感度確認（農道・林道（track）を除く）徒歩のみの平均",
+      "value": 20.8,
+      "unit": "分",
+      "display": "20.8分",
+      "rounding": "小数第1位",
+      "source": "docs/data/sensitivity_walk.json: 農道・林道（track）を除く > walk_only_mean_min",
+      "same_text_found_in": []
+    },
+    {
+      "label": "感度確認（農道・林道・山道・階段を除く）30分超の65歳以上人口",
+      "value": 5755,
+      "unit": "人",
+      "display": "5,755人",
+      "rounding": "整数",
+      "source": "docs/data/sensitivity_walk.json: 農道・林道・山道・階段を除く > elderly_pop_over_threshold",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "感度確認（農道・林道・山道・階段を除く）割合",
+      "value": 0.21,
+      "unit": "%",
+      "display": "21.0%",
+      "rounding": "%の小数第1位（元の値は小数第3位まで）",
+      "source": "docs/data/sensitivity_walk.json: 農道・林道・山道・階段を除く > share_over_threshold",
+      "same_text_found_in": []
+    },
+    {
+      "label": "感度確認（農道・林道・山道・階段を除く）徒歩のみの平均",
+      "value": 21.0,
+      "unit": "分",
+      "display": "21.0分",
+      "rounding": "小数第1位",
+      "source": "docs/data/sensitivity_walk.json: 農道・林道・山道・階段を除く > walk_only_mean_min",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "感度確認（車道のみ（住宅道路以上））30分超の65歳以上人口",
+      "value": 5755,
+      "unit": "人",
+      "display": "5,755人",
+      "rounding": "整数",
+      "source": "docs/data/sensitivity_walk.json: 車道のみ（住宅道路以上） > elderly_pop_over_threshold",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "感度確認（車道のみ（住宅道路以上））割合",
+      "value": 0.21,
+      "unit": "%",
+      "display": "21.0%",
+      "rounding": "%の小数第1位（元の値は小数第3位まで）",
+      "source": "docs/data/sensitivity_walk.json: 車道のみ（住宅道路以上） > share_over_threshold",
+      "same_text_found_in": []
+    },
+    {
+      "label": "感度確認（車道のみ（住宅道路以上））徒歩のみの平均",
+      "value": 21.0,
+      "unit": "分",
+      "display": "21.0分",
+      "rounding": "小数第1位",
+      "source": "docs/data/sensitivity_walk.json: 車道のみ（住宅道路以上） > walk_only_mean_min",
+      "same_text_found_in": [
+        "README.md"
+      ]
+    }
+  ]
+}

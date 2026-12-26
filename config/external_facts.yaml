@@ -34,18 +34,29 @@ kimipyon_efficiency:
   source: 君津市地域公共交通計画
   page: 75
   url: https://www.city.kimitsu.lg.jp/uploaded/attachment/46931.pdf
-replacement_bus:
-  text: JR久留里線の久留里〜上総亀山間は2027年4月1日に廃止予定。市は2027年3月25日から、代わりの路線バスを始める予定（報道による。2026年12月時点）。
-  source: タビリスの報道（2026年10月23日）
-  url: https://tabiris.com/archives/kururisen-hisai/
 replacement_plan:
-  text: 代わりのバス（仮称：久留里・松丘・亀山線）は、運行計画の案では、亀山のやすらぎ館と久留里駅などを結び、1日13往復。病院やスーパーへの行き来も考えた経路としている。その後の会議で停留所の一部が見直されており、最新の停留所と時刻は市に確認が必要。
-  source: 君津市「JR久留里線の代替交通について」（案の段階の資料）
+  text: JR久留里線の久留里〜上総亀山間に代わるバス（仮称：久留里・松丘・亀山線）は、2027年3月導入予定（計画）。市の運行計画の案では、亀山のやすらぎ館と久留里駅などを結び、1日13往復。病院やスーパーへの行き来も考えた経路としている。最新の停留所と時刻は市に確認が必要。
+  source: 君津市「JR久留里線の代替交通について」（2025年6月、運行計画の案）
+  page: 1
   url: https://www.city.kimitsu.lg.jp/uploaded/attachment/56236.pdf
+replacement_update:
+  text: 2025年12月の市の会議では、始発の時刻を遅くすること、久留里駅前通りのバス停を設けないこと、亀山やすらぎ館〜名殿の区間で日中に限りフリー乗降を行うことが報告された。
+  source: 令和7年度第3回君津市地域公共交通会議 資料1
+  page: 1・2
+  url: https://www.city.kimitsu.lg.jp/uploaded/attachment/57993.pdf
+replacement_dates:
+  text: 補足：報道では、代わりのバスは2027年3月25日に始まり、久留里〜上総亀山間の鉄道は2027年4月1日に廃止される予定（2026年12月時点）。
+  source: タビリス（2026年10月23日）
+  url: https://tabiris.com/archives/kururisen-hisai/
 resident_requests:
-  text: 2025年7月と8月の住民説明会では、久留里駅から向郷方面への延伸や、向郷・山滝野・大坂などを通る経路の追加を求める意見が出た。
+  text: 2025年7月と8月の住民説明会では、久留里駅から向郷方面への延伸や、向郷・山滝野・大坂などを通る経路の追加を求める意見が出ていた。
   source: 君津市「住民説明会の開催結果について」
+  page: 1
   url: https://www.city.kimitsu.lg.jp/uploaded/attachment/56159.pdf
+city_areas:
+  text: 市の5地区（君津・小糸・清和・小櫃・上総）は、1965年の行政区域データにある合併前の町村（君津町・小糸町・清和村・小櫃村・上総町）の範囲とし、メッシュの重心がどこに入るかで判定した。5町村を合わせた範囲は、いまの市域とほぼ一致する。市が示す地区の境界と細部が違う可能性がある。
+  source: 国土数値情報 行政区域データ（1965年）
+  url: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html
 hard_to_use_areas:
   text: 市の計画も、君津・小糸・清和地区に、公共交通が利用しづらい地域があるとしている。
   source: 君津市地域公共交通計画

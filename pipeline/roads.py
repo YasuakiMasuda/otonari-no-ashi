@@ -80,6 +80,10 @@ class Roads:
         dist, i = self._tree.query(np.column_stack([points.x, points.y]))
         return self._open[i], dist
 
+    def stop_candidates(self):
+        """家や施設を紐づけられる道路上の点（x, y）。"""
+        return self.xy[self._open]
+
     def nearest(self, nodes, link_cost=None):
         """全ての点 → 最寄り施設の最小コストと、その施設の番号（nodes の並び順）。
 

@@ -6,7 +6,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 
 from . import access
-from .area import load_area
+from .area import load_area, load_city_areas
 from .config import INTERIM, load_config
 from .districts import build_places
 from .fetch import fetch_all
@@ -49,8 +49,9 @@ def main():
     _save(groups, "stop_groups")
     _save(medical, "medical")
     _save(pop, "mesh_population")
+    _save(load_city_areas(cfg, paths["former_boundary"]).to_crs(4326), "city_areas")
     in_city = medical[medical["in_city"]]
-    files = [*paths["gtfs"].values(), paths["population"], paths["medical"], paths["boundary"]]
+    files = [*paths["gtfs"].values(), paths["population"], paths["medical"], paths["boundary"], paths["former_boundary"]]
     manifest = {
         "generated_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
         "raw_files": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files},

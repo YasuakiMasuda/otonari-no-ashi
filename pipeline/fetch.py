@@ -35,12 +35,12 @@ def _file(src):
 
 
 def fetch_all(cfg):
-    """{'gtfs': {id: path}, 'population': path, 'medical': path, 'boundary': path}"""
+    """{'gtfs': {id: path}, 'population': path, 'medical': path, 'boundary': path, 'former_boundary': path}"""
     RAW.mkdir(parents=True, exist_ok=True)
     s = cfg["sources"]
     with ThreadPoolExecutor(4) as ex:
         feeds = {g["id"]: ex.submit(_gtfs, g) for g in s["gtfs"]}
-        files = {k: ex.submit(_file, s[k]) for k in ("population", "medical", "boundary")}
+        files = {k: ex.submit(_file, s[k]) for k in ("population", "medical", "boundary", "former_boundary")}
         return {"gtfs": {k: f.result() for k, f in feeds.items()}, **{k: f.result() for k, f in files.items()}}
 
 

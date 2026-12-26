@@ -58,9 +58,7 @@ def test_card_text_has_no_digits_and_follows_wording_rules():
 
 
 def test_all_numbers_in_documents_are_known():
-    ok = set()
-    for f in ("facts", "summary"):
-        ok |= check_numbers.allowed(json.loads((PUBLIC / f"{f}.json").read_text(encoding="utf-8")))
+    ok = check_numbers.load_allowed()
     assert [b for f in check_numbers.FILES for b in check_numbers.check(f, (ROOT / f).read_text(encoding="utf-8"), ok)] == []
 
 
@@ -71,3 +69,42 @@ def test_all_numbers_in_documents_are_known():
 def test_check_finds_wrong_numbers(text, bad):
     ok = check_numbers.allowed({"elderly_pop_over_threshold": 5706, "elderly_share_over_threshold": 0.208, "bands": ["10分", "20分"]})
     assert len(check_numbers.check("x.md", text, ok)) == bad
+
+
+def test_every_mesh_has_a_city_area(facts):
+    for r in facts["districts"]:
+        assert sum(a["meshes"] for a in r["city_areas"].values()) == r["meshes"]
+        assert set(r["city_areas"]) <= {"君津", "小糸", "清和", "小櫃", "上総"}
+        assert r["pop_65plus_near_stop"] == 0
+        assert 0 < r["trial_one_stop_pop_65plus"] <= r["pop_65plus"]
+
+
+def test_deck_numbers_are_up_to_date():
+    from tools import make_numbers
+
+    saved = json.loads(make_numbers.JSON_OUT.read_text(encoding="utf-8"))["numbers"]
+    assert saved == make_numbers.build()
+    ok = check_numbers.load_allowed()
+    assert [r for r in saved if check_numbers.check_text("x", r["display"], ok)] == []
+
+
+def test_spot_check_judgement():
+    import pandas as pd
+
+    from tools.make_spot_check import add_result
+
+    nan = float("nan")
+    df = pd.DataFrame({"calc_car_min": [1.0] * 5, "map_car_min": [2, 2, 2, 2, nan], "calc_walk_dist_m": [1000, 1000, 300, 1000, 1000],
+                       "map_walk_min": [12.5, 25, 5, 25, nan], "map_walk_dist_km": [nan, nan, nan, 1.1, nan]})
+    r = add_result(df)
+    # 概算で合格／外れ、500m未満は±100m、距離の記入があれば距離を優先、未記入は空
+    assert list(r["walk_judgement"]) == ["OK（概算）", "外れ（概算）", "OK（概算）", "OK", ""]
+    assert r["car_diff_min"].iloc[0] == -1
+
+
+def test_sensitivity_baseline_is_close_to_published_values():
+    s = json.loads((PUBLIC / "summary.json").read_text(encoding="utf-8"))
+    v = json.loads((PUBLIC / "sensitivity_walk.json").read_text(encoding="utf-8"))
+    base = v["除外なし（比較用）"]  # 道路網の作り方が違うため、わずかな差は許す
+    assert base["elderly_pop_over_threshold"] == pytest.approx(s["elderly_pop_over_threshold"], rel=0.01)
+    assert base["walk_only_mean_min"] == pytest.approx(s["weighted_mean_min"]["walk_only"], abs=0.15)

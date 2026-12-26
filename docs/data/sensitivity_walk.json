@@ -1,0 +1,246 @@
+{
+  "除外なし（比較用）": {
+    "excluded_types": [],
+    "elderly_pop_over_threshold": 5693,
+    "share_over_threshold": 0.208,
+    "walk_only_mean_min": 20.6,
+    "districts": {
+      "A": {
+        "pop_65plus_over_threshold": 1795,
+        "walk_only_mean_min": 43.1
+      },
+      "B": {
+        "pop_65plus_over_threshold": 499,
+        "walk_only_mean_min": 50.5
+      },
+      "C": {
+        "pop_65plus_over_threshold": 359,
+        "walk_only_mean_min": 47.7
+      },
+      "D": {
+        "pop_65plus_over_threshold": 303,
+        "walk_only_mean_min": 60.8
+      }
+    },
+    "spot_walk_m": {
+      "524070102": 2090,
+      "524060101": 6932,
+      "524070041": 1118
+    },
+    "routes": {
+      "524070102": {
+        "destination": "医療法人社団伍光会　君津清和診療所",
+        "by_highway_m": {
+          "tertiary": 905,
+          "path": 661,
+          "primary": 479,
+          "unclassified": 88,
+          "residential": 58,
+          "service": 54
+        }
+      },
+      "524060101": {
+        "destination": "鴨川市立国保病院",
+        "by_highway_m": {
+          "trunk": 6063,
+          "service": 206,
+          "track": 185,
+          "residential": 55,
+          "primary": 5
+        }
+      },
+      "524070041": {
+        "destination": "医療法人社団芙蓉会　千葉芙蓉病院",
+        "by_highway_m": {
+          "unclassified": 422,
+          "track": 310,
+          "path": 216,
+          "service": 129
+        }
+      }
+    }
+  },
+  "農道・林道（track）を除く": {
+    "excluded_types": [
+      "track"
+    ],
+    "elderly_pop_over_threshold": 5755,
+    "share_over_threshold": 0.21,
+    "walk_only_mean_min": 20.8,
+    "districts": {
+      "A": {
+        "pop_65plus_over_threshold": 1795,
+        "walk_only_mean_min": 43.9
+      },
+      "B": {
+        "pop_65plus_over_threshold": 499,
+        "walk_only_mean_min": 50.7
+      },
+      "C": {
+        "pop_65plus_over_threshold": 359,
+        "walk_only_mean_min": 48.5
+      },
+      "D": {
+        "pop_65plus_over_threshold": 303,
+        "walk_only_mean_min": 61.8
+      }
+    },
+    "spot_walk_m": {
+      "524070102": 2090,
+      "524060101": 6970,
+      "524070041": 1594
+    },
+    "routes": {
+      "524070102": {
+        "destination": "医療法人社団伍光会　君津清和診療所",
+        "by_highway_m": {
+          "tertiary": 905,
+          "path": 661,
+          "primary": 479,
+          "unclassified": 88,
+          "residential": 58,
+          "service": 54
+        }
+      },
+      "524060101": {
+        "destination": "鴨川市立国保病院",
+        "by_highway_m": {
+          "trunk": 6204,
+          "service": 206,
+          "primary": 120,
+          "footway": 22
+        }
+      },
+      "524070041": {
+        "destination": "医療法人社団芙蓉会　千葉芙蓉病院",
+        "by_highway_m": {
+          "unclassified": 1256,
+          "path": 216,
+          "service": 129
+        }
+      }
+    }
+  },
+  "農道・林道・山道・階段を除く": {
+    "excluded_types": [
+      "track",
+      "path",
+      "steps",
+      "bridleway"
+    ],
+    "elderly_pop_over_threshold": 5755,
+    "share_over_threshold": 0.21,
+    "walk_only_mean_min": 21.0,
+    "districts": {
+      "A": {
+        "pop_65plus_over_threshold": 1795,
+        "walk_only_mean_min": 44.2
+      },
+      "B": {
+        "pop_65plus_over_threshold": 499,
+        "walk_only_mean_min": 51.9
+      },
+      "C": {
+        "pop_65plus_over_threshold": 359,
+        "walk_only_mean_min": 48.8
+      },
+      "D": {
+        "pop_65plus_over_threshold": 303,
+        "walk_only_mean_min": 61.9
+      }
+    },
+    "spot_walk_m": {
+      "524070102": 2139,
+      "524060101": 6967,
+      "524070041": 1594
+    },
+    "routes": {
+      "524070102": {
+        "destination": "医療法人社団伍光会　君津清和診療所",
+        "by_highway_m": {
+          "tertiary": 1218,
+          "primary": 422,
+          "unclassified": 266,
+          "residential": 58
+        }
+      },
+      "524060101": {
+        "destination": "鴨川市立国保病院",
+        "by_highway_m": {
+          "trunk": 6288,
+          "service": 99
+        }
+      },
+      "524070041": {
+        "destination": "医療法人社団芙蓉会　千葉芙蓉病院",
+        "by_highway_m": {
+          "unclassified": 1228,
+          "service": 239
+        }
+      }
+    }
+  },
+  "車道のみ（住宅道路以上）": {
+    "excluded_types": [
+      "path",
+      "track",
+      "steps",
+      "footway",
+      "pedestrian",
+      "cycleway",
+      "bridleway",
+      "corridor"
+    ],
+    "elderly_pop_over_threshold": 5755,
+    "share_over_threshold": 0.21,
+    "walk_only_mean_min": 21.0,
+    "districts": {
+      "A": {
+        "pop_65plus_over_threshold": 1795,
+        "walk_only_mean_min": 44.2
+      },
+      "B": {
+        "pop_65plus_over_threshold": 499,
+        "walk_only_mean_min": 52.0
+      },
+      "C": {
+        "pop_65plus_over_threshold": 359,
+        "walk_only_mean_min": 48.8
+      },
+      "D": {
+        "pop_65plus_over_threshold": 303,
+        "walk_only_mean_min": 61.9
+      }
+    },
+    "spot_walk_m": {
+      "524070102": 2139,
+      "524060101": 6992,
+      "524070041": 1594
+    },
+    "routes": {
+      "524070102": {
+        "destination": "医療法人社団伍光会　君津清和診療所",
+        "by_highway_m": {
+          "tertiary": 1218,
+          "primary": 422,
+          "unclassified": 266,
+          "residential": 58
+        }
+      },
+      "524060101": {
+        "destination": "鴨川市立国保病院",
+        "by_highway_m": {
+          "trunk": 6288,
+          "service": 99
+        }
+      },
+      "524070041": {
+        "destination": "医療法人社団芙蓉会　千葉芙蓉病院",
+        "by_highway_m": {
+          "unclassified": 1228,
+          "service": 239
+        }
+      }
+    }
+  }
+}

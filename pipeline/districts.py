@@ -5,6 +5,7 @@
 import geopandas as gpd
 import numpy as np
 import osmnx as ox
+import shapely
 import yaml
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
@@ -44,12 +45,32 @@ def _nearest_name(places, point):
     return places.loc[places.distance(point).idxmin(), "name"]
 
 
-def district_facts(cfg, metrics):
+def city_area(cfg, m):
+    """各メッシュ（重心）が、市の5地区のどれに入るか。境界の外に出た重心は、最も近い地区に入れる。"""
+    areas = gpd.read_file(INTERIM / "city_areas.geojson").to_crs(m.crs)
+    points = gpd.GeoDataFrame(geometry=m.geometry.centroid, crs=m.crs)
+    j = gpd.sjoin_nearest(points, areas)
+    return j[~j.index.duplicated()]["city_area"].reindex(m.index).to_numpy()
+
+
+def best_single_stop(g, candidates, radius_m):
+    """試算：車も通れる道の上に停留所を1か所足したとき、直線の圏内に入る65歳以上人口の最大値（メッシュの重心で数える）。"""
+    c = g.geometry.centroid
+    p = candidates[shapely.contains_xy(g.union_all(), candidates)]
+    inside = cKDTree(np.column_stack([c.x, c.y])).query_ball_point(p, radius_m)
+    pop = g["pop_65plus"].to_numpy()
+    return max((float(pop[i].sum()) for i in inside), default=0.0)
+
+
+def district_facts(cfg, metrics, road_points):
     """(地区ごとの集計の一覧, 全体の集計, メッシュごとの地区記号)。65歳以上人口の多い順に A, B, C … と呼ぶ。"""
     crs = cfg["region"]["projected_crs"]
     m = metrics.to_crs(crs).reset_index(drop=True)
     places = gpd.read_file(INTERIM / f"{PLACES}.geojson").to_crs(crs)
     m["k"] = label(m, cfg["threshold_min"], cfg["bus_service"]["stop_radius_m"])
+    m["city_area"] = city_area(cfg, m)
+    med = gpd.read_file(INTERIM / "medical.geojson").to_crs(crs)
+    welfare = med[med["excluded_reason"] == "福祉施設内"]
     hit = m[m["k"] >= 0]
     order = hit.groupby("k")["pop_65plus"].sum().sort_values(ascending=False)
     total = m["pop_65plus"].sum()
@@ -62,6 +83,7 @@ def district_facts(cfg, metrics):
         name = _nearest_name(places, middle)
         around = [_nearest_name(places, c[j]) for j in w.sort_values(ascending=False).index]
         ids[k] = chr(65 + i)
+        o = g[~g["city_area"].isin(cfg["region"]["demand_taxi_areas"])]
         stops = g.groupby("nearest_bus_stop")["pop_65plus"].sum().sort_values(ascending=False)
         main = g[g["nearest_bus_stop"] == stops.index[0]].iloc[0]
         rows.append({
@@ -73,6 +95,12 @@ def district_facts(cfg, metrics):
             "walk_only_max_min": round(float(g["walk_only_min_to_hospital"].max()), 1),
             "bus_stop_walk_mean_min": round(mean("nearest_bus_stop_walk_min"), 1),
             "bus_stop_walk_nearest_min": round(float(g["nearest_bus_stop_walk_min"].min()), 1),
+            "bus_stop_walk_nearest_about_min": round(float(g["nearest_bus_stop_walk_min"].min())),
+            "trial_one_stop_pop_65plus": round(best_single_stop(g, road_points, cfg["bus_service"]["stop_radius_m"])),
+            "bus_stop_straight_nearest_km": round(float(g["bus_stop_straight_m"].min()) / 1000, 1),
+            "city_areas": {a: {"meshes": len(x), "pop_65plus": round(float(x["pop_65plus"].sum()))} for a, x in g.groupby("city_area")},
+            "outside_demand_taxi_area": {"meshes": len(o), "pop_65plus": round(float(o["pop_65plus"].sum()))},
+            "welfare_facilities": list(welfare.loc[welfare.within(g.union_all()), "name"]),
             "main_bus_stop": stops.index[0], "main_bus_stop_trips": int(main["bus_trips_per_weekday"]),
             "trips_lowest": int(g["bus_trips_per_weekday"].min()), "trips_highest": int(g["bus_trips_per_weekday"].max()),
             "pop_65plus_near_stop": round(float(w[g["bus_stop_straight_m"] <= cfg["bus_service"]["stop_radius_m"]].sum())),
@@ -92,6 +120,8 @@ def method_facts(cfg):
     return {
         "mesh": "500m",
         "walk_speed": f"分速{v['elderly']}m",
+        "walk_speed_general": f"{v['general']}m",  # 地図アプリの徒歩の分を距離に直すとき
+        "trial": "1か所",
         "threshold": f"{cfg['threshold_min']}分",
         "bands": [f"{x}分" for x in (0, *a["time_bands_min"], *a["map_bands_min"])],
         "stop_radius": f"{b['stop_radius_m']}m",
@@ -108,8 +138,8 @@ def method_facts(cfg):
     }
 
 
-def build_facts(cfg, metrics):
-    rows, whole, ids = district_facts(cfg, metrics)
+def build_facts(cfg, metrics, road_points):
+    rows, whole, ids = district_facts(cfg, metrics, road_points)
     external = yaml.safe_load((ROOT / "config" / "external_facts.yaml").read_text(encoding="utf-8"))
     return {
         "note": "提案カード・README・画面の文章で使ってよい数字の一覧。地区の名前は、OSMの最寄りの地名による目安。平均は65歳以上人口で重み付け",

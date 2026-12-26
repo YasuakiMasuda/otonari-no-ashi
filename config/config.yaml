@@ -4,6 +4,10 @@ region:
   city_code: "12225"
   buffer_m: 5000          # 道路網・停留所・医療機関を市外まで含める幅
   projected_crs: 6677     # 平面直角座標系 第IX系（千葉県）。距離計算に使う
+  # 市の5地区。合併前（1965年）の町村の境界で判定する
+  city_areas: {君津町: 君津, 小糸町: 小糸, 清和村: 清和, 小櫃村: 小櫃, 上総町: 上総}
+  former_county: 君津郡
+  demand_taxi_areas: [小櫃, 上総]   # きみぴょん号の運行区域（市の案内による）
   feed_must_be_valid_until: "2027-02-21"
 
 walk_speed_m_per_min:
@@ -31,6 +35,9 @@ sources:
   boundary:
     file: N03-20250101_12_GML.zip
     url: https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2025/N03-20250101_12_GML.zip
+  former_boundary:
+    file: N03-651001_12_GML.zip
+    url: https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-1965/N03-651001_12_GML.zip
 
 gtfs:
   merge_stops: true       # 同名かつ近接の停留所を1グループにまとめる（元の停留所も残す）

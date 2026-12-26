@@ -1,4 +1,4 @@
-"""文章の中の数字が、facts.json か summary.json にあるかを調べる： python -m tools.check_numbers
+"""文章の中の数字が、計算プログラムの出力（docs/data/ の facts, summary, spot_check, sensitivity_walk）にあるかを調べる： python -m tools.check_numbers
 
 対象は README.md、docs/index.html、docs/cards.html、docs/app.js の日本語の文字列。
 数字と単位の組で比べ、見つからなければ場所を表示して終了コード1を返す。
@@ -12,6 +12,7 @@ from html import unescape
 from pipeline.config import PUBLIC, ROOT
 
 FILES = ["README.md", "docs/index.html", "docs/cards.html", "docs/app.js"]
+DATA = ["facts", "summary", "spot_check", "sensitivity_walk"]
 UNITS = "ポイント|円|往復|メッシュ|ページ|施設|地点|地区|か所|時間|週間|km|人|分|便|%|歳|年|月|日|m|本|回|倍"
 TOKEN = re.compile(rf"(?<![A-Za-z0-9.,])(\d{{1,2}}:\d{{2}}|\d[\d,]*(?:\.\d+)?)\s*({UNITS})?(?:四方|前後)?")
 # 数量ではないもの：ライセンスの版、URL、置き換えの記号（$1など）
@@ -34,6 +35,8 @@ def _unit(path):
         return "人"
     if "trips" in last:
         return "便"
+    if last.endswith("_km"):
+        return "km"
     if last == "meshes" or last.endswith("_meshes"):
         return "メッシュ"
     if last.startswith("facilities"):
@@ -60,7 +63,7 @@ def allowed(data):
                 walk(x, path)
         elif isinstance(v, str):
             iso = re.fullmatch(r"(\d{4})-(\d\d)-(\d\d)", v)
-            out.update(zip((str(int(x)) for x in iso.groups()), "年月日") if iso else tokens(v) if path[-1] != "url" else [])
+            out.update(zip((str(int(x)) for x in iso.groups()), "年月日") if iso else [(n, "ページ") for n in re.findall(r"\d+", v)] if path[-1] == "page" else tokens(v) if path[-1] != "url" else [])
         elif isinstance(v, (int, float)) and not isinstance(v, bool):
             u = _unit(path)
             if u == "%":
@@ -92,10 +95,21 @@ def visible_text(name, s):
     return "\n".join(keep)
 
 
+def load_allowed():
+    ok = set()
+    for f in DATA:
+        ok |= allowed(json.loads((PUBLIC / f"{f}.json").read_text(encoding="utf-8")))
+    return ok
+
+
 def check(name, source, ok):
+    return check_text(name, visible_text(name, source), ok)
+
+
+def check_text(name, text, ok):
     bad = []
     any_unit = {n for n, _ in ok}
-    for i, line in enumerate(visible_text(name, source).split("\n"), 1):
+    for i, line in enumerate(text.split("\n"), 1):
         for n, u in tokens(line):
             if (n, u) not in ok and not (u == "" and n in any_unit):
                 bad.append(f"{name}:{i}: {n}{u} … {line.strip()[:60]}")
@@ -104,11 +118,9 @@ def check(name, source, ok):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    ok = set()
-    for f in ("facts", "summary"):
-        ok |= allowed(json.loads((PUBLIC / f"{f}.json").read_text(encoding="utf-8")))
+    ok = load_allowed()
     bad = [b for f in FILES for b in check(f, (ROOT / f).read_text(encoding="utf-8"), ok)]
-    print("\n".join(bad) if bad else f"OK：{len(FILES)}ファイルの数字は、すべて facts.json か summary.json にあります")
+    print("\n".join(bad) if bad else f"OK：{len(FILES)}ファイルの数字は、すべて docs/data/ の集計値にあります")
     sys.exit(bool(bad))
 
 
